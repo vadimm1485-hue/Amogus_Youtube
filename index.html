@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMOGUS SERVER</title>
+<style>
+:root{--bg:#090817;--panel:#17142e;--purple:#8b5cf6;--cyan:#54d9ff;--text:#f4f1ff;--muted:#b9b3d2}
+*{box-sizing:border-box}body{margin:0;color:var(--text);font:16px/1.55 system-ui,Segoe UI,sans-serif;background:radial-gradient(circle at 15% 10%,#30205b 0,transparent 35%),radial-gradient(circle at 90% 80%,#102d50 0,transparent 35%),var(--bg);min-height:100vh}
+header{padding:42px 18px 26px;text-align:center}.logo{width:94px;height:94px;border-radius:26px;object-fit:cover;border:2px solid #a78bfa;box-shadow:0 0 35px #8b5cf688;animation:float 3s ease-in-out infinite}
+h1{font-size:clamp(2rem,7vw,3.8rem);letter-spacing:.08em;margin:12px 0 4px;text-shadow:0 0 22px #8b5cf6}.sub{color:var(--muted)}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:0 14px 20px}
+button,.btn{border:1px solid #6755a5;background:linear-gradient(135deg,#38266c,#192f55);color:white;padding:11px 17px;border-radius:14px;font-weight:650;cursor:pointer;text-decoration:none;transition:.2s;display:inline-block}
+button:hover,.btn:hover{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 8px 24px #4ccfff33}
+main{width:min(920px,92%);margin:0 auto 60px}.panel{display:none;background:#17142eeF;border:1px solid #4d4279;border-radius:22px;padding:24px;margin:12px 0;box-shadow:0 15px 50px #0006;animation:appear .35s ease}.panel.active{display:block}
+h2{margin-top:0;color:#c4b5fd}.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.rule{padding:12px 14px;margin:9px 0;background:#ffffff09;border-left:3px solid var(--purple);border-radius:8px}.hint{color:var(--muted);font-size:.92rem}
+footer{text-align:center;color:#8f88aa;padding:20px}
+@keyframes float{50%{transform:translateY(-7px)}}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+<img class="logo" src="amogus_icon.png" alt="AMOGUS SERVER" onerror="this.style.display='none'">
+<h1>AMOGUS SERVER</h1><div class="sub">Твой космический уголок 👾</div>
+</header>
+<nav>
+<button data-tab="home">Главная</button><button data-tab="rules">Правила в ДС</button>
+<button data-tab="youtube">YouTube</button><button data-tab="streams">Стримы</button><button data-tab="community">Сообщество</button>
+</nav>
+<main>
+<section id="home" class="panel active"><h2>Добро пожаловать!</h2>
+<p>Рады видеть тебя на AMOGUS SERVER. Здесь собраны наши площадки, трансляции и правила сообщества.</p>
+<div class="links"><a class="btn" href="https://www.youtube.com/@amogus-grti" target="_blank" rel="noopener">YouTube-канал</a><a class="btn" href="https://www.twitch.tv/amogus_123455" target="_blank" rel="noopener">Twitch</a><a class="btn" href="https://discord.gg/ExMargXeHF" target="_blank" rel="noopener">Войти в Discord</a></div>
+</section>
+<section id="rules" class="panel"><h2>Правила в Discord</h2>
+<div class="rule"><b>1.1</b> Уважайте участников и администрацию.</div><div class="rule"><b>1.2</b> Запрещены оскорбления, травля и провокации.</div>
+<div class="rule"><b>1.3</b> Не спамьте, не злоупотребляйте упоминаниями и рекламой.</div><div class="rule"><b>1.4</b> Не публикуйте запрещённый контент и подозрительные ссылки.</div>
+<div class="rule"><b>1.5</b> Используйте каналы по назначению.</div><div class="rule"><b>2.1</b> Выполняйте законные требования администрации.</div><div class="rule"><b>2.2</b> Незнание правил не освобождает от ответственности.</div>
+<p class="hint">За нарушения возможны предупреждение, мут, кик или бан — в зависимости от ситуации.</p>
+</section>
+<section id="youtube" class="panel"><h2>YouTube</h2><p>Открывай канал, чтобы смотреть новые ролики и проверять актуальные трансляции.</p>
+<div class="links"><a class="btn" href="https://www.youtube.com/@amogus-grti" target="_blank" rel="noopener">Открыть канал</a><a class="btn" href="https://www.youtube.com/@amogus-grti/videos" target="_blank" rel="noopener">Новые видео</a><a class="btn" href="https://www.youtube.com/@amogus-grti/streams" target="_blank" rel="noopener">Все трансляции</a></div>
+<p class="hint">Автоматические уведомления о новых видео и стримах пока не подключены. Чтобы получать их, включи уведомления на YouTube.</p></section>
+<section id="streams" class="panel"><h2>Прямые эфиры</h2><p>Переходи на площадку и смотри, когда начнётся эфир.</p><div class="links"><a class="btn" href="https://www.youtube.com/@amogus-grti/live" target="_blank" rel="noopener">Открыть YouTube-эфир</a><a class="btn" href="https://www.twitch.tv/amogus_123455" target="_blank" rel="noopener">Открыть Twitch</a></div></section>
+<section id="community" class="panel"><h2>Наше сообщество</h2><div class="links"><a class="btn" href="https://discord.gg/ExMargXeHF" target="_blank" rel="noopener">Discord</a><a class="btn" href="https://max.ru/u/f9LHodD0cOJ8_lF3WDi9Sx7DNrjO0AXQmRvzuKp8NyktGtmXMvus9UeL_30" target="_blank" rel="noopener">Поддержка в MAX</a><a class="btn" href="https://www.donationalerts.com/r/amongus_vadim" target="_blank" rel="noopener">Поддержать / купить админку</a></div></section>
+</main><footer>AMOGUS SERVER · Сделано для сообщества 👾</footer>
+<script>
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(b.dataset.tab).classList.add('active')}));
+</script>
+</body></html>
