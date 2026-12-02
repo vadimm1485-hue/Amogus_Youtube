@@ -1039,12 +1039,17 @@ notificationButton.addEventListener('click', async () => {
 
   notificationButton.disabled = false;
 
-  if (success) {
-    notificationStatus.textContent = notificationText(
-      '✅ Firebase подключён! Это пока проверка подписки.',
-      '✅ Firebase connected! This is currently a subscription test.'
-    );
-  }
+if (success) {
+  notificationStatus.textContent = notificationText(
+    '✅ Ты подписан на уведомления AMOGUS SERVER!',
+    '✅ You are subscribed to AMOGUS SERVER notifications!'
+  );
+
+  notificationButton.textContent = notificationText(
+    'Уведомления подключены',
+    'Notifications connected'
+  );
+}
 });
   
 // СТАРТ
