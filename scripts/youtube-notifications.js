@@ -7,7 +7,7 @@ async function main() {
   );
 
   admin.initializeApp({
-    credential: admin.credential.cert(serviceAccount)
+    credential: require("firebase-admin").credential.cert(serviceAccount)
   });
 
   const db = admin.firestore();
