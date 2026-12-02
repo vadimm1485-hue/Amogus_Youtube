@@ -589,15 +589,20 @@ footer{
   <h2 data-i18n="notifications_title">🔔 Уведомления AMOGUS SERVER</h2>
   <p data-i18n="notifications_text">Разреши браузеру показывать уведомления от нашего сайта.</p>
 
-  <button id="notification-button" type="button" data-i18n="enable_notifications">
-    Включить уведомления
-  </button>
+<button id="notification-button" type="button" data-i18n="enable_notifications">
+  Включить уведомления
+</button>
+
+<button id="test-notification-button" type="button">
+  🔔 Отправить тестовое уведомление
+</button>
+ 
 
   <p class="hint" id="notification-status" aria-live="polite">
     Проверяем поддержку уведомлений...
   </p>
 
-  <p class="hint" data-i18n="notifications_hint:'После подключения браузер сможет получать уведомления. Автоматические оповещения о новых видео и стримах пока не подключены.', notifications_hint:'After connecting, your browser will be able to receive notifications. Automatic alerts for new videos and streams are not connected yet.">
+  <p class="hint" data-i18n="notifications_hint">
     После разрешения можно показать тестовое уведомление. Автоматические оповещения о новых видео и стримах пока не подключены.
   </p>
 </section>
@@ -1051,6 +1056,31 @@ if (success) {
   );
 }
 });
+document.getElementById('test-notification-button')
+  .addEventListener('click', async () => {
+    try {
+      if (!('Notification' in window)) {
+        alert('Браузер не поддерживает уведомления');
+        return;
+      }
+
+      if (Notification.permission !== 'granted') {
+        alert('Сначала разреши уведомления');
+        return;
+      }
+
+      const registration = await navigator.serviceWorker.ready;
+
+      await registration.showNotification('AMOGUS SERVER 👾', {
+        body: 'Привет! Тестовое уведомление работает!',
+        icon: './amogus_icon.png'
+      });
+
+    } catch (error) {
+      console.error('Ошибка тестового уведомления:', error);
+      alert('Не получилось показать уведомление. Проверь настройки браузера.');
+    }
+  });
   
 // СТАРТ
 changeLanguage(savedLanguage);
