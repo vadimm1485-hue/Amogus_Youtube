@@ -1089,6 +1089,7 @@ renderLeaderboard();
 updateNotificationStatus();
 </script>
 
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
@@ -1098,6 +1099,17 @@ import {
   onMessage,
   isSupported
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-messaging.js";
+
+import {
+  getAuth,
+  signInAnonymously
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  setDoc
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAGvq3gpF-ZQvhmBrgeNdHhrniZ9T8lZho",
@@ -1113,6 +1125,10 @@ const VAPID_KEY =
   "BFrHcZbU0DlG_x3z6bLXpc3aSCBrMjvOcgbJESNcpvS70jKYxrF6lgud9g_g2Cm5hO3nv62CIWi8j_iC2KYpgHQ";
 
 const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let foregroundListenerStarted = false;
 
 window.enableFirebaseNotifications = async function () {
   const status = document.getElementById("notification-status");
@@ -1132,12 +1148,22 @@ window.enableFirebaseNotifications = async function () {
       }
     }
 
+    // Анонимная авторизация
+    let user = auth.currentUser;
+
+    if (!user) {
+      const credential = await signInAnonymously(auth);
+      user = credential.user;
+    }
+
+    // Регистрация Service Worker
     const registration = await navigator.serviceWorker.register(
       "./firebase-messaging-sw.js"
     );
 
     const messaging = getMessaging(app);
 
+    // Получение токена
     const token = await getToken(messaging, {
       vapidKey: VAPID_KEY,
       serviceWorkerRegistration: registration
@@ -1148,25 +1174,45 @@ window.enableFirebaseNotifications = async function () {
       return false;
     }
 
+    // Сохранение токена в Firestore
+    await setDoc(
+      doc(db, "notification_subscribers", user.uid),
+      { token }
+    );
+
     window.amogusFcmToken = token;
 
-    onMessage(messaging, (payload) => {
-      const title = payload.notification?.title || "AMOGUS SERVER 👾";
-      const body = payload.notification?.body || "Новое уведомление!";
+    // Уведомления, когда сайт открыт
+    if (!foregroundListenerStarted) {
+      onMessage(messaging, (payload) => {
+        const title =
+          payload.notification?.title || "AMOGUS SERVER 👾";
 
-      new Notification(title, { body });
-    });
+        const body =
+          payload.notification?.body || "Новое уведомление!";
 
-    status.textContent = "✅ Ты подписан на уведомления AMOGUS SERVER!";
+        new Notification(title, { body });
+      });
+
+      foregroundListenerStarted = true;
+    }
+
+    status.textContent =
+      "✅ Подписка сохранена! Ты подключён к AMOGUS SERVER.";
+
     return true;
 
   } catch (error) {
     console.error("Firebase error:", error);
-    status.textContent = "Ошибка подключения Firebase. Проверь настройки.";
+
+    status.textContent =
+      "Ошибка подключения. Проверь настройки Firebase.";
+
     return false;
   }
 };
 </script>
+
 
 </body>
 </html>
