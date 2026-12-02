@@ -1,120 +1,224 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AMOGUS SERVER</title>
 
 <style>
 :root{
   --bg:#090817;
   --panel:#17142e;
-  --purple:#8b5cf6;
-  --cyan:#54d9ff;
+  --card:#211a40;
   --text:#f4f1ff;
   --muted:#b9b3d2;
-  --card:#211a40;
+  --accent:#a78bfa;
+  --accent2:#54d9ff;
   --border:#51427e;
+  --particle:#a78bfa;
+  --glow:#8b5cf6;
 }
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+
 body{
-  margin:0;color:var(--text);
-  font:16px/1.55 system-ui,Segoe UI,sans-serif;
-  background:
-    radial-gradient(circle at 15% 10%,#30205b 0,transparent 35%),
-    radial-gradient(circle at 90% 80%,#102d50 0,transparent 35%),
-    var(--bg);
+  margin:0;
   min-height:100vh;
-  transition:background .3s,color .3s;
+  color:var(--text);
+  background:var(--bg);
+  font:16px/1.55 system-ui,Segoe UI,sans-serif;
+  transition:background .4s,color .4s;
+  overflow-x:hidden;
 }
 
-/* ТЕМЫ */
+/* АНИМИРОВАННЫЙ ГРАДИЕНТНЫЙ ФОН */
+body::before{
+  content:"";
+  position:fixed;
+  inset:-40%;
+  z-index:-2;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 20% 30%,var(--glow),transparent 30%),
+    radial-gradient(circle at 80% 70%,var(--accent2),transparent 32%),
+    radial-gradient(circle at 50% 50%,var(--accent),transparent 35%);
+  opacity:.22;
+  filter:blur(55px);
+  animation:backgroundMove 14s ease-in-out infinite alternate;
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-3;
+  pointer-events:none;
+  background:var(--bg);
+}
+
+@keyframes backgroundMove{
+  0%{transform:translate(-5%,-3%) rotate(0deg) scale(1)}
+  50%{transform:translate(5%,4%) rotate(12deg) scale(1.15)}
+  100%{transform:translate(-2%,7%) rotate(-10deg) scale(1.05)}
+}
+
+/* ЦВЕТОВЫЕ ТЕМЫ */
+body[data-theme="purple"]{
+  --bg:#090817;--panel:#17142e;--card:#211a40;
+  --text:#f4f1ff;--muted:#b9b3d2;
+  --accent:#a78bfa;--accent2:#54d9ff;
+  --border:#51427e;--particle:#c4a8ff;--glow:#8b5cf6;
+}
 body[data-theme="blue"]{
-  --bg:#061323;--panel:#10243b;
-  --purple:#38a8ff;--cyan:#70e5ff;
+  --bg:#061323;--panel:#10243b;--card:#102d49;
   --text:#effaff;--muted:#a9c8dc;
-  --card:#102d49;--border:#28618b;
-  background:radial-gradient(circle at 15% 10%,#123b65,transparent 38%),
-  radial-gradient(circle at 90% 80%,#07516a,transparent 35%),var(--bg);
+  --accent:#38a8ff;--accent2:#70e5ff;
+  --border:#28618b;--particle:#70dfff;--glow:#087bff;
 }
 body[data-theme="light"]{
-  --bg:#eeeaff;--panel:#fff;
-  --purple:#7544d8;--cyan:#168dbb;
+  --bg:#eeeaff;--panel:#fff;--card:#f5f0ff;
   --text:#211638;--muted:#625879;
-  --card:#f5f0ff;--border:#c5b4ed;
-  background:radial-gradient(circle at 15% 10%,#ded1ff,transparent 38%),
-  radial-gradient(circle at 90% 80%,#c9edff,transparent 35%),var(--bg);
+  --accent:#7544d8;--accent2:#168dbb;
+  --border:#c5b4ed;--particle:#7544d8;--glow:#a78bfa;
 }
-body[data-theme="light"] .panel{background:#ffffffed}
-body[data-theme="light"] button,
-body[data-theme="light"] .btn{
-  background:linear-gradient(135deg,#7544d8,#247fae);
-  color:white;
+body[data-theme="green"]{
+  --bg:#06170e;--panel:#10291b;--card:#163b26;
+  --text:#edfff2;--muted:#a8d7b5;
+  --accent:#35d66b;--accent2:#a5ffb9;
+  --border:#287847;--particle:#68ff91;--glow:#13a83f;
 }
-body[data-theme="light"] .video-info h3{color:#51328b}
-body[data-theme="light"] .video-card{background:var(--card)}
+body[data-theme="red"]{
+  --bg:#1b080b;--panel:#351219;--card:#481923;
+  --text:#fff0f1;--muted:#e0b5bb;
+  --accent:#ff465d;--accent2:#ff9b9b;
+  --border:#963445;--particle:#ff687b;--glow:#d71938;
+}
+body[data-theme="orange"]{
+  --bg:#1b1005;--panel:#38200d;--card:#4b2b12;
+  --text:#fff5e9;--muted:#e6c6a4;
+  --accent:#ff9b35;--accent2:#ffd078;
+  --border:#a45c22;--particle:#ffb65c;--glow:#ed7200;
+}
+body[data-theme="black"]{
+  --bg:#030303;--panel:#101010;--card:#191919;
+  --text:#f5f5f5;--muted:#b7b7b7;
+  --accent:#dedede;--accent2:#888;
+  --border:#555;--particle:#eee;--glow:#777;
+}
+body[data-theme="yellow"]{
+  --bg:#1a1703;--panel:#37300b;--card:#4b4010;
+  --text:#fffce6;--muted:#e6dda2;
+  --accent:#ffdf36;--accent2:#fff19a;
+  --border:#a18b21;--particle:#ffe65c;--glow:#d6b600;
+}
+body[data-theme="pink"]{
+  --bg:#1b0916;--panel:#35152b;--card:#4a1d3c;
+  --text:#fff0fa;--muted:#e4b7d5;
+  --accent:#ff72c6;--accent2:#ffa9df;
+  --border:#a34482;--particle:#ff91d5;--glow:#e52c9e;
+}
+
+body[data-theme="light"]::before{opacity:.15}
+body[data-theme="black"]::before{opacity:.16}
+
+#particles{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:-1;
+}
 
 header{
-  padding:75px 18px 26px;
   text-align:center;
+  padding:90px 18px 25px;
   position:relative;
-  z-index:1;
 }
+
 .logo{
-  width:94px;height:94px;border-radius:26px;
-  object-fit:cover;border:2px solid #a78bfa;
-  box-shadow:0 0 35px #8b5cf688;
+  width:94px;height:94px;
+  object-fit:cover;border-radius:25px;
+  border:2px solid var(--accent);
+  box-shadow:0 0 30px var(--glow);
   animation:float 3s ease-in-out infinite;
 }
+
 h1{
   font-size:clamp(2rem,7vw,3.8rem);
-  letter-spacing:.08em;margin:12px 0 4px;
-  text-shadow:0 0 22px var(--purple);
+  margin:12px 0 4px;
+  letter-spacing:.08em;
+  text-shadow:0 0 22px var(--glow);
 }
+
 .sub{color:var(--muted)}
+
 nav{
-  display:flex;justify-content:center;flex-wrap:wrap;
-  gap:10px;padding:0 14px 20px;
-  position:relative;z-index:1;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:9px;
+  padding:0 14px 20px;
 }
+
 button,.btn{
-  border:1px solid #6755a5;
-  background:linear-gradient(135deg,#38266c,#192f55);
-  color:white;padding:11px 17px;border-radius:14px;
-  font-weight:650;cursor:pointer;text-decoration:none;
-  transition:.2s;display:inline-block;
+  display:inline-block;
+  padding:11px 16px;
+  border-radius:13px;
+  border:1px solid var(--border);
+  color:var(--text);
+  background:var(--card);
+  font-weight:650;
+  text-decoration:none;
+  cursor:pointer;
+  transition:.2s;
 }
+
 button:hover,.btn:hover{
   transform:translateY(-3px);
-  border-color:var(--cyan);
-  box-shadow:0 8px 24px #4ccfff33;
+  border-color:var(--accent);
+  box-shadow:0 8px 24px var(--glow);
 }
-button:disabled{opacity:.5;cursor:not-allowed}
+
 main{
   width:min(920px,92%);
   margin:0 auto 30px;
-  position:relative;z-index:1;
 }
+
 .panel{
-  display:none;background:var(--panel);
-  border:1px solid var(--border);border-radius:22px;
-  padding:24px;margin:12px 0;
-  box-shadow:0 15px 50px #0006;
+  display:none;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:24px;
+  margin:12px 0;
+  box-shadow:0 15px 50px #0005;
   animation:appear .35s ease;
 }
+
 .panel.active{display:block}
-h2{margin-top:0;color:var(--purple)}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.rule{
-  padding:12px 14px;margin:9px 0;
-  background:#ffffff09;border-left:3px solid var(--purple);
-  border-radius:8px;
-}
+h2{color:var(--accent);margin-top:0}
+p{overflow-wrap:anywhere}
 .hint{color:var(--muted);font-size:.92rem}
 
-/* КНОПКИ В ЛЕВОМ ВЕРХНЕМ УГЛУ */
+.links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:18px;
+}
+
+.rule{
+  padding:12px 14px;
+  margin:9px 0;
+  background:#ffffff09;
+  border-left:3px solid var(--accent);
+  border-radius:8px;
+}
+
+/* ЗАКРЕПЛЁННЫЕ КНОПКИ */
 .fixed-tools{
   position:fixed;
   top:12px;
@@ -124,158 +228,196 @@ h2{margin-top:0;color:var(--purple)}
   flex-direction:column;
   gap:8px;
 }
-.fixed-tools button,
-.fixed-tools a{
-  text-align:center;
-  padding:10px 14px;
-  border-radius:12px;
+
+.fixed-tools a,.fixed-tools button{
+  font-size:13px;
+  padding:10px 13px;
   box-shadow:0 5px 20px #0006;
-  font-size:14px;
 }
+
 .support-button{
-  background:linear-gradient(135deg,#5865F2,#3946bd);
-  border:1px solid #8790ff;
+  background:#5865f2;
+  border-color:#8790ff;
   color:white;
 }
+
 .language-button{
-  background:linear-gradient(135deg,#38266c,#192f55);
-  color:white;
+  background:var(--card);
+  color:var(--text);
 }
 
-/* НАСТРОЙКИ ТЕМЫ */
+/* ОФОРМЛЕНИЕ */
 .theme-options{
-  display:flex;flex-wrap:wrap;gap:12px;margin:18px 0;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
+  gap:12px;
+  margin:18px 0;
 }
-.theme-btn{min-width:125px;text-align:center}
-.theme-dot{
-  display:inline-block;width:12px;height:12px;
-  border-radius:50%;margin-right:7px;vertical-align:middle;
-}
-.purple-dot{background:#8b5cf6}
-.blue-dot{background:#38a8ff}
-.light-dot{background:#eeeaff;border:1px solid #aaa}
 
-/* ИСТОРИЯ ОБНОВЛЕНИЙ */
-.update-item{
-  border-left:3px solid var(--purple);
-  background:#ffffff09;border-radius:8px;
-  padding:14px 16px;margin:12px 0;
+.theme-btn{
+  min-height:48px;
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--text);
 }
-.update-date{color:var(--cyan);font-size:.85rem;font-weight:700}
-.update-item h3{margin:5px 0;color:var(--text)}
+
+.theme-btn.selected{
+  outline:2px solid var(--accent);
+  box-shadow:0 0 15px var(--glow);
+}
+
+/* ОБНОВЛЕНИЯ */
+.update-item{
+  border-left:3px solid var(--accent);
+  background:#ffffff09;
+  border-radius:8px;
+  padding:14px 16px;
+  margin:12px 0;
+}
+
+.update-date{color:var(--accent2);font-size:.85rem;font-weight:700}
+.update-item h3{margin:5px 0}
 .update-item p{margin:0;color:var(--muted)}
 
 /* ГАЛЕРЕЯ */
 .gallery{
   width:min(1100px,92%);
-  margin:65px auto 70px;
+  margin:60px auto 70px;
   scroll-margin-top:20px;
-  position:relative;z-index:1;
 }
+
 .gallery-heading{text-align:center;margin-bottom:28px}
-.gallery-heading h2{
-  font-size:clamp(1.8rem,5vw,2.7rem);
-  text-shadow:0 0 20px #8b5cf688;
-}
-.gallery-heading p{color:var(--muted)}
+.gallery-heading h2{font-size:clamp(1.8rem,5vw,2.7rem)}
+
 .video-grid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
   gap:22px;
 }
+
 .video-card{
-  overflow:hidden;background:var(--card);
-  border:1px solid var(--border);border-radius:18px;
-  box-shadow:0 12px 35px #0005;transition:.25s;
-}
-.video-card:hover{
-  transform:translateY(-6px);
-  border-color:var(--cyan);
-  box-shadow:0 12px 35px #54d9ff22;
-}
-.video-card iframe{
-  display:block;width:100%;aspect-ratio:16/9;
-  border:0;background:#080713;
-}
-.video-info{padding:15px}
-.video-info h3{margin:0 0 6px;color:#d9ccff}
-.video-info p{margin:0;color:var(--muted);font-size:.9rem}
-.video-label{
-  display:inline-block;margin-bottom:8px;
-  padding:4px 9px;border-radius:20px;
-  background:#8b5cf633;color:var(--purple);
-  font-size:.78rem;font-weight:700;
-}
-.stream-title{
-  margin:48px 0 20px;text-align:center;
-  color:var(--purple);font-size:1.7rem;
-}
-.stream-card{max-width:750px;margin:auto}
-.gallery-button{text-align:center;margin-top:30px}
-footer{
-  text-align:center;color:var(--muted);
-  padding:20px;position:relative;z-index:1;
+  overflow:hidden;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  box-shadow:0 12px 35px #0005;
+  transition:.25s;
 }
 
-/* СВЕТЯЩИЙСЯ КУРСОР */
-#cursor-glow{
-  position:fixed;width:35px;height:35px;
-  border-radius:50%;pointer-events:none;
-  z-index:9999;
-  background:radial-gradient(circle,#a78bfa99 0%,#8b5cf655 35%,transparent 72%);
-  transform:translate(-50%,-50%);
-  left:-100px;top:-100px;filter:blur(3px);
+.video-card:hover{
+  transform:translateY(-5px);
+  border-color:var(--accent);
+  box-shadow:0 12px 35px var(--glow);
 }
+
+.video-card iframe{
+  display:block;
+  width:100%;
+  aspect-ratio:16/9;
+  border:0;
+  background:#080713;
+}
+
+.video-info{padding:15px}
+.video-info h3{margin:0 0 6px;color:var(--accent)}
+.video-info p{margin:0;color:var(--muted);font-size:.9rem}
+
+.video-label{
+  display:inline-block;
+  margin-bottom:8px;
+  padding:4px 9px;
+  border-radius:20px;
+  background:var(--glow);
+  color:white;
+  font-size:.78rem;
+  font-weight:700;
+}
+
+.stream-title{
+  margin:48px 0 20px;
+  text-align:center;
+  color:var(--accent);
+  font-size:1.7rem;
+}
+
+.stream-card{max-width:750px;margin:auto}
+.gallery-button{text-align:center;margin-top:30px}
+
+/* СТРИМЫ */
+.live-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+  margin-top:20px;
+}
+
+.live-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:20px;
+  text-align:center;
+}
+
+.live-indicator{
+  display:inline-block;
+  padding:5px 12px;
+  border-radius:20px;
+  background:#7774;
+  color:var(--muted);
+  font-weight:800;
+  font-size:.8rem;
+}
+
+/* ТАБЛИЦА */
+.leaderboard-wrap{overflow-x:auto;margin-top:20px}
+.leaderboard{width:100%;border-collapse:collapse;text-align:left}
+.leaderboard th,.leaderboard td{
+  padding:13px 10px;
+  border-bottom:1px solid var(--border);
+}
+.leaderboard th{color:var(--accent2)}
+.leader-rank{font-weight:800;color:var(--accent)}
+.leader-empty{text-align:center;padding:22px;color:var(--muted)}
+
+footer{
+  text-align:center;
+  color:var(--muted);
+  padding:20px;
+}
+
+/* КУРСОР */
+#cursor-glow{
+  position:fixed;
+  width:40px;height:40px;
+  border-radius:50%;
+  pointer-events:none;
+  z-index:9999;
+  background:radial-gradient(circle,var(--accent) 0%,transparent 70%);
+  opacity:.55;
+  transform:translate(-50%,-50%);
+  left:-100px;top:-100px;
+}
+
 @media(hover:none),(pointer:coarse){
   #cursor-glow{display:none}
 }
 
-/* ЖИВОЙ ФОН */
-#particles{
-  position:fixed;inset:0;width:100%;height:100%;
-  pointer-events:none;z-index:0;
+@keyframes float{50%{transform:translateY(-7px)}}
+@keyframes appear{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:none}
 }
-
-/* СТАТУС СТРИМОВ */
-.live-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:16px;margin-top:20px;
-}
-.live-card{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:17px;padding:20px;text-align:center;
-}
-.live-card h3{margin:5px 0 12px}
-.live-indicator{
-  display:inline-block;padding:5px 12px;
-  border-radius:20px;background:#77777733;
-  color:var(--muted);font-weight:800;font-size:.8rem;
-}
-.live-card .btn{margin-top:12px}
-
-/* ТАБЛИЦА ЛИДЕРОВ */
-.leaderboard-wrap{overflow-x:auto;margin-top:20px}
-.leaderboard{width:100%;border-collapse:collapse;text-align:left}
-.leaderboard th,.leaderboard td{
-  padding:13px 10px;border-bottom:1px solid var(--border);
-}
-.leaderboard th{color:var(--cyan)}
-.leader-rank{font-weight:800;color:var(--purple)}
-.leader-empty{text-align:center;padding:22px;color:var(--muted)}
 
 @media(max-width:600px){
-  header{padding-top:100px}
+  header{padding-top:105px}
   .fixed-tools{top:8px;left:8px}
-  .fixed-tools button,.fixed-tools a{
-    padding:8px 10px;font-size:12px;
-  }
+  .fixed-tools a,.fixed-tools button{font-size:12px;padding:8px 10px}
   .panel{padding:18px}
   nav{gap:7px}
   button,.btn{padding:10px 12px;font-size:.9rem}
-  .leaderboard th,.leaderboard td{padding:10px 7px;font-size:.85rem}
 }
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{
     animation-duration:.01ms!important;
@@ -283,284 +425,236 @@ footer{
     scroll-behavior:auto!important;
   }
 }
-@keyframes float{50%{transform:translateY(-7px)}}
-@keyframes appear{
-  from{opacity:0;transform:translateY(8px)}
-  to{opacity:1;transform:none}
-}
 </style>
 </head>
 
-<body>
+<body data-theme="purple">
 
-<!-- ПОСТОЯННЫЕ КНОПКИ -->
 <div class="fixed-tools">
-  <a class="btn support-button"
-     href="https://discord.gg/yktB5xw5Cy"
-     target="_blank" rel="noopener"
-     data-ru="Discord-поддержка"
-     data-en="Discord Support">Discord-поддержка</a>
-
-  <button class="language-button"
-          id="language-toggle"
-          type="button">RU / EN</button>
+  <a class="btn support-button" href="https://discord.gg/yktB5xw5Cy" target="_blank" rel="noopener">Discord-поддержка</a>
+  <button class="language-button" id="language-toggle">RU / EN</button>
 </div>
 
 <div id="cursor-glow"></div>
 <canvas id="particles"></canvas>
 
 <header>
-<img class="logo" src="amogus_icon.png" alt="AMOGUS SERVER"
-onerror="this.style.display='none'">
-<h1>AMOGUS SERVER</h1>
-<div class="sub" data-i18n="subtitle">Твой космический уголок 👾</div>
+  <img class="logo" src="amogus_icon.png" alt="AMOGUS SERVER" onerror="this.style.display='none'">
+  <h1>AMOGUS SERVER</h1>
+  <div class="sub" data-i18n="subtitle">Твой космический уголок 👾</div>
 </header>
 
 <nav>
-<button data-tab="home" data-i18n="nav_home">Главная</button>
-<button data-tab="rules" data-i18n="nav_rules">Правила в ДС</button>
-<button data-tab="youtube">YouTube</button>
-<button data-tab="streams" data-i18n="nav_streams">Стримы</button>
-<button data-tab="stream-status" data-i18n="nav_live">Статус LIVE</button>
-<button data-tab="leaderboard" data-i18n="nav_leaders">Таблица лидеров</button>
-<button data-tab="community" data-i18n="nav_community">Сообщество</button>
-<button data-tab="settings" data-i18n="nav_settings">Оформление</button>
-<button data-tab="updates" data-i18n="nav_updates">Обновления</button>
-<button data-tab="notifications" data-i18n="nav_notifications">Уведомления</button>
-<a class="btn" href="#gallery" data-i18n="gallery_link">Галерея</a>
+  <button data-tab="home" data-i18n="nav_home">Главная</button>
+  <button data-tab="rules" data-i18n="nav_rules">Правила в ДС</button>
+  <button data-tab="youtube">YouTube</button>
+  <button data-tab="streams" data-i18n="nav_streams">Стримы</button>
+  <button data-tab="stream-status" data-i18n="nav_live">Статус LIVE</button>
+  <button data-tab="leaderboard" data-i18n="nav_leaders">Таблица лидеров</button>
+  <button data-tab="community" data-i18n="nav_community">Сообщество</button>
+  <button data-tab="settings" data-i18n="nav_settings">Оформление</button>
+  <button data-tab="updates" data-i18n="nav_updates">Обновления</button>
+  <button data-tab="notifications" data-i18n="nav_notifications">Уведомления</button>
+  <a class="btn" href="#gallery" data-i18n="gallery_link">Галерея</a>
 </nav>
 
 <main>
 
 <section id="home" class="panel active">
-<h2 data-i18n="welcome">Добро пожаловать!</h2>
-<p data-i18n="welcome_text">Рады видеть тебя на AMOGUS SERVER. Здесь собраны наши площадки, трансляции и правила сообщества.</p>
-<div class="links">
-<a class="btn" href="https://www.youtube.com/@amogus-grti" target="_blank" rel="noopener" data-i18n="youtube_channel">YouTube-канал</a>
-<a class="btn" href="https://www.twitch.tv/amogus_123455" target="_blank" rel="noopener">Twitch</a>
-<a class="btn" href="https://discord.gg/ExMargXeHF" target="_blank" rel="noopener" data-i18n="join_discord">Войти в Discord</a>
-</div>
+  <h2 data-i18n="welcome">Добро пожаловать!</h2>
+  <p data-i18n="welcome_text">Рады видеть тебя на AMOGUS SERVER. Здесь собраны наши площадки, трансляции и правила сообщества.</p>
+  <div class="links">
+    <a class="btn" href="https://www.youtube.com/@amogus-grti" target="_blank" rel="noopener">YouTube</a>
+    <a class="btn" href="https://www.twitch.tv/amogus_123455" target="_blank" rel="noopener">Twitch</a>
+    <a class="btn" href="https://discord.gg/ExMargXeHF" target="_blank" rel="noopener">Discord</a>
+  </div>
 </section>
 
 <section id="rules" class="panel">
-<h2 data-i18n="rules_title">Правила в Discord</h2>
-<div class="rule"><b>1.1</b> <span data-i18n="rule1">Уважайте участников и администрацию.</span></div>
-<div class="rule"><b>1.2</b> <span data-i18n="rule2">Запрещены оскорбления, травля и провокации.</span></div>
-<div class="rule"><b>1.3</b> <span data-i18n="rule3">Не спамьте, не злоупотребляйте упоминаниями и рекламой.</span></div>
-<div class="rule"><b>1.4</b> <span data-i18n="rule4">Не публикуйте запрещённый контент и подозрительные ссылки.</span></div>
-<div class="rule"><b>1.5</b> <span data-i18n="rule5">Используйте каналы по назначению.</span></div>
-<div class="rule"><b>2.1</b> <span data-i18n="rule6">Выполняйте законные требования администрации.</span></div>
-<div class="rule"><b>2.2</b> <span data-i18n="rule7">Незнание правил не освобождает от ответственности.</span></div>
-<p class="hint" data-i18n="rules_hint">За нарушения возможны предупреждение, мут, кик или бан — в зависимости от ситуации.</p>
+  <h2 data-i18n="rules_title">Правила в Discord</h2>
+  <div class="rule"><b>1.1</b> <span data-i18n="rule1">Уважайте участников и администрацию.</span></div>
+  <div class="rule"><b>1.2</b> <span data-i18n="rule2">Запрещены оскорбления, травля и провокации.</span></div>
+  <div class="rule"><b>1.3</b> <span data-i18n="rule3">Не спамьте, не злоупотребляйте упоминаниями и рекламой.</span></div>
+  <div class="rule"><b>1.4</b> <span data-i18n="rule4">Не публикуйте запрещённый контент и подозрительные ссылки.</span></div>
+  <div class="rule"><b>1.5</b> <span data-i18n="rule5">Используйте каналы по назначению.</span></div>
+  <div class="rule"><b>2.1</b> <span data-i18n="rule6">Выполняйте законные требования администрации.</span></div>
+  <div class="rule"><b>2.2</b> <span data-i18n="rule7">Незнание правил не освобождает от ответственности.</span></div>
+  <p class="hint" data-i18n="rules_hint">За нарушения возможны предупреждение, мут, кик или бан — в зависимости от ситуации.</p>
 </section>
 
 <section id="youtube" class="panel">
-<h2>YouTube</h2>
-<p data-i18n="youtube_text">Открывай канал, чтобы смотреть новые ролики и проверять актуальные трансляции.</p>
-<div class="links">
-<a class="btn" href="https://www.youtube.com/@amogus-grti" target="_blank" rel="noopener" data-i18n="open_channel">Открыть канал</a>
-<a class="btn" href="https://www.youtube.com/@amogus-grti/videos" target="_blank" rel="noopener" data-i18n="new_videos">Новые видео</a>
-<a class="btn" href="https://www.youtube.com/@amogus-grti/streams" target="_blank" rel="noopener" data-i18n="all_streams">Все трансляции</a>
-</div>
-<p class="hint" data-i18n="youtube_hint">Автоматические уведомления о новых видео и стримах пока не подключены.</p>
+  <h2>YouTube</h2>
+  <p data-i18n="youtube_text">Открывай канал, чтобы смотреть новые ролики и проверять актуальные трансляции.</p>
+  <div class="links">
+    <a class="btn" href="https://www.youtube.com/@amogus-grti" target="_blank" rel="noopener" data-i18n="open_channel">Открыть канал</a>
+    <a class="btn" href="https://www.youtube.com/@amogus-grti/videos" target="_blank" rel="noopener" data-i18n="new_videos">Новые видео</a>
+    <a class="btn" href="https://www.youtube.com/@amogus-grti/streams" target="_blank" rel="noopener" data-i18n="all_streams">Все трансляции</a>
+  </div>
+  <p class="hint" data-i18n="youtube_hint">Автоматические уведомления о новых видео и стримах пока не подключены.</p>
 </section>
 
 <section id="streams" class="panel">
-<h2 data-i18n="streams_title">Прямые эфиры</h2>
-<p data-i18n="streams_text">Переходи на площадку и смотри трансляции.</p>
-<div class="links">
-<a class="btn" href="https://www.youtube.com/@amogus-grti/live" target="_blank" rel="noopener" data-i18n="youtube_live">Открыть YouTube-эфир</a>
-<a class="btn" href="https://www.twitch.tv/amogus_123455" target="_blank" rel="noopener" data-i18n="open_twitch">Открыть Twitch</a>
-</div>
+  <h2 data-i18n="streams_title">Прямые эфиры</h2>
+  <p data-i18n="streams_text">Переходи на площадку и смотри трансляции.</p>
+  <div class="links">
+    <a class="btn" href="https://www.youtube.com/@amogus-grti/live" target="_blank" rel="noopener">YouTube Live</a>
+    <a class="btn" href="https://www.twitch.tv/amogus_123455" target="_blank" rel="noopener">Twitch</a>
+  </div>
 </section>
 
 <section id="stream-status" class="panel">
-<h2 data-i18n="live_title">🔴 Статус трансляций</h2>
-<p data-i18n="live_text">Проверяй наши площадки и переходи на прямые эфиры!</p>
-
-<div class="live-grid">
-  <div class="live-card">
-    <h3>▶ YouTube</h3>
-    <span class="live-indicator" data-i18n="check_stream">Проверить эфир</span>
-    <p class="hint" data-i18n="our_youtube">Наш YouTube-канал</p>
-    <a class="btn" href="https://www.youtube.com/@amogus-grti/live" target="_blank" rel="noopener" data-i18n="open_live">Открыть эфир</a>
+  <h2 data-i18n="live_title">🔴 Статус трансляций</h2>
+  <p data-i18n="live_text">Проверяй наши площадки и переходи на прямые эфиры!</p>
+  <div class="live-grid">
+    <div class="live-card">
+      <h3>YouTube</h3>
+      <span class="live-indicator" data-i18n="check_stream">Проверить эфир</span>
+      <p class="hint">AMOGUS SERVER</p>
+      <a class="btn" href="https://www.youtube.com/@amogus-grti/live" target="_blank" rel="noopener" data-i18n="open_live">Открыть эфир</a>
+    </div>
+    <div class="live-card">
+      <h3>Twitch</h3>
+      <span class="live-indicator" data-i18n="check_stream">Проверить эфир</span>
+      <p class="hint">AMOGUS SERVER</p>
+      <a class="btn" href="https://www.twitch.tv/amogus_123455" target="_blank" rel="noopener">Twitch</a>
+    </div>
   </div>
-
-  <div class="live-card">
-    <h3>🟣 Twitch</h3>
-    <span class="live-indicator" data-i18n="check_stream">Проверить эфир</span>
-    <p class="hint" data-i18n="our_twitch">Наш Twitch-канал</p>
-    <a class="btn" href="https://www.twitch.tv/amogus_123455" target="_blank" rel="noopener" data-i18n="open_twitch">Открыть Twitch</a>
-  </div>
-</div>
-
-<p class="hint" data-i18n="live_hint">Автоматическая проверка LIVE появится после подключения API и сервера. Сейчас кнопки открывают страницы трансляций.</p>
+  <p class="hint" data-i18n="live_hint">Автоматическая проверка LIVE требует подключения API и сервера.</p>
 </section>
 
 <section id="leaderboard" class="panel">
-<h2 data-i18n="leaders_title">🏆 Зал славы AMOGUS SERVER</h2>
-<p data-i18n="leaders_text">Рейтинг зрителей по времени просмотра наших трансляций.</p>
-
-<div class="leaderboard-wrap">
-<table class="leaderboard">
-<thead>
-<tr>
-<th data-i18n="place">Место</th>
-<th data-i18n="participant">Участник</th>
-<th data-i18n="platform">Площадка</th>
-<th data-i18n="watch_time">Время</th>
-</tr>
-</thead>
-<tbody id="leaderboard-body"></tbody>
-</table>
-</div>
-
-<p class="hint" id="leaderboard-status">Пока нет подтверждённых данных о времени просмотра.</p>
+  <h2 data-i18n="leaders_title">🏆 Зал славы AMOGUS SERVER</h2>
+  <p data-i18n="leaders_text">Рейтинг зрителей по времени просмотра наших трансляций.</p>
+  <div class="leaderboard-wrap">
+    <table class="leaderboard">
+      <thead><tr>
+        <th data-i18n="place">Место</th>
+        <th data-i18n="participant">Участник</th>
+        <th data-i18n="platform">Площадка</th>
+        <th data-i18n="watch_time">Время</th>
+      </tr></thead>
+      <tbody id="leaderboard-body"></tbody>
+    </table>
+  </div>
+  <p class="hint" id="leaderboard-status">Пока нет подтверждённых данных о времени просмотра.</p>
 </section>
 
 <section id="community" class="panel">
-<h2 data-i18n="community_title">Наше сообщество</h2>
-<div class="links">
-<a class="btn" href="https://discord.gg/ExMargXeHF" target="_blank" rel="noopener">Discord</a>
-<a class="btn" href="https://discord.gg/yktB5xw5Cy" target="_blank" rel="noopener" data-i18n="discord_support">Discord-поддержка</a>
-<a class="btn" href="https://www.donationalerts.com/r/amongus_vadim" target="_blank" rel="noopener" data-i18n="support_admin">Поддержать / купить админку</a>
-</div>
+  <h2 data-i18n="community_title">Наше сообщество</h2>
+  <div class="links">
+    <a class="btn" href="https://discord.gg/ExMargXeHF" target="_blank" rel="noopener">Discord</a>
+    <a class="btn" href="https://discord.gg/yktB5xw5Cy" target="_blank" rel="noopener">Discord-поддержка</a>
+    <a class="btn" href="https://www.donationalerts.com/r/amongus_vadim" target="_blank" rel="noopener" data-i18n="support_admin">Поддержать / купить админку</a>
+    <a class="btn" href="https://max.ru/u/f9LHodD0cOJ8_lF3WDi9Sx7DNrjO0AXQmRvzuKp8NyktGtmXMvus9UeL_30" target="_blank" rel="noopener">MAX</a>
+  </div>
 </section>
 
 <section id="settings" class="panel">
-<h2 data-i18n="settings_title">🎨 Смена оформления</h2>
-<p data-i18n="settings_text">Выбери тему, которая тебе больше нравится. Твой выбор сохранится на этом устройстве.</p>
-
-<div class="theme-options">
-<button class="theme-btn" data-theme-choice="purple" data-i18n="purple">🟣 Фиолетовая</button>
-<button class="theme-btn" data-theme-choice="blue" data-i18n="blue">🔵 Синяя</button>
-<button class="theme-btn" data-theme-choice="light" data-i18n="light">⚪ Светлая</button>
-</div>
-<p class="hint" id="theme-status">Сейчас выбрана фиолетовая тема.</p>
+  <h2 data-i18n="settings_title">🎨 Смена оформления</h2>
+  <p data-i18n="settings_text">Выбери тему. Цвет фона, частиц и анимации тоже изменится!</p>
+  <div class="theme-options">
+    <button class="theme-btn" data-theme-choice="purple">🟣 Фиолетовый</button>
+    <button class="theme-btn" data-theme-choice="blue">🔵 Синий</button>
+    <button class="theme-btn" data-theme-choice="light">⚪ Светлый</button>
+    <button class="theme-btn" data-theme-choice="green">🟢 Зелёный</button>
+    <button class="theme-btn" data-theme-choice="red">🔴 Красный</button>
+    <button class="theme-btn" data-theme-choice="orange">🟠 Оранжевый</button>
+    <button class="theme-btn" data-theme-choice="black">⚫ Чёрный</button>
+    <button class="theme-btn" data-theme-choice="yellow">🟡 Жёлтый</button>
+    <button class="theme-btn" data-theme-choice="pink">🩷 Розовый</button>
+  </div>
+  <p class="hint" id="theme-status">Выбрана фиолетовая тема.</p>
 </section>
 
 <section id="updates" class="panel">
-<h2 data-i18n="updates_title">📜 История обновлений</h2>
-
-<div class="update-item">
-<div class="update-date">02.12.2026</div>
-<h3 data-i18n="update1_title">Новые функции AMOGUS SERVER</h3>
-<p data-i18n="update1_text">Добавлены статус стримов, живой анимированный фон и таблица лидеров.</p>
-</div>
-
-<div class="update-item">
-<div class="update-date">02.12.2026</div>
-<h3 data-i18n="update2_title">Обновление оформления</h3>
-<p data-i18n="update2_text">Добавлены три цветовые темы и сохранение выбранного оформления.</p>
-</div>
-
-<div class="update-item">
-<div class="update-date">02.12.2026</div>
-<h3 data-i18n="update3_title">Светящийся курсор</h3>
-<p data-i18n="update3_text">Добавлен плавный фиолетовый световой эффект за курсором.</p>
-</div>
-
-<div class="update-item">
-<div class="update-date">02.12.2026</div>
-<h3 data-i18n="update4_title">Уведомления браузера</h3>
-<p data-i18n="update4_text">Добавлена возможность запросить разрешение на уведомления.</p>
-</div>
-
-<div class="update-item">
-<div class="update-date">02.12.2026</div>
-<h3 data-i18n="update5_title">Галерея AMOGUS SERVER</h3>
-<p data-i18n="update5_text">Добавлены пять видео и запись стрима с YouTube.</p>
-</div>
+  <h2 data-i18n="updates_title">📜 История обновлений</h2>
+  <div class="update-item">
+    <div class="update-date">02.12.2026</div>
+    <h3 data-i18n="update1_title">Новые функции AMOGUS SERVER</h3>
+    <p data-i18n="update1_text">Добавлены статус стримов, анимированный фон и таблица лидеров.</p>
+  </div>
+  <div class="update-item">
+    <div class="update-date">02.12.2026</div>
+    <h3 data-i18n="update2_title">Девять тем оформления</h3>
+    <p data-i18n="update2_text">Добавлены новые цвета и цветная анимация.</p>
+  </div>
+  <div class="update-item">
+    <div class="update-date">02.12.2026</div>
+    <h3 data-i18n="update3_title">Уведомления браузера</h3>
+    <p data-i18n="update3_text">Исправлена кнопка разрешения и тестового уведомления.</p>
+  </div>
 </section>
 
 <section id="notifications" class="panel">
-<h2 data-i18n="notifications_title">🔔 Уведомления AMOGUS SERVER</h2>
-<p data-i18n="notifications_text">Разреши браузеру показывать уведомления от нашего сайта.</p>
+  <h2 data-i18n="notifications_title">🔔 Уведомления AMOGUS SERVER</h2>
+  <p data-i18n="notifications_text">Разреши браузеру показывать уведомления от нашего сайта.</p>
 
-<button id="notification-button" data-i18n="enable_notifications">Включить уведомления</button>
-<p class="hint" id="notification-status">Уведомления пока не включены.</p>
+  <button id="notification-button" type="button" data-i18n="enable_notifications">
+    Включить уведомления
+  </button>
 
-<p class="hint" data-i18n="notifications_hint">
-Сейчас можно проверить разрешение и показать тестовое уведомление.
-Автоматические оповещения о новых видео и начале эфиров YouTube и Twitch
-пока не подключены. Для них потребуется отдельный сервер.
-</p>
+  <p class="hint" id="notification-status" aria-live="polite">
+    Проверяем поддержку уведомлений...
+  </p>
+
+  <p class="hint" data-i18n="notifications_hint">
+    После разрешения можно показать тестовое уведомление. Автоматические оповещения о новых видео и стримах пока не подключены.
+  </p>
 </section>
 
 </main>
 
-<!-- ГАЛЕРЕЯ -->
 <section class="gallery" id="gallery">
-<div class="gallery-heading">
-<h2 data-i18n="gallery_title">👾 ГАЛЕРЕЯ AMOGUS SERVER</h2>
-<p data-i18n="gallery_text">Лучшие моменты, видео и приключения нашего сообщества!</p>
-</div>
+  <div class="gallery-heading">
+    <h2 data-i18n="gallery_title">👾 ГАЛЕРЕЯ AMOGUS SERVER</h2>
+    <p data-i18n="gallery_text">Лучшие моменты, видео и приключения нашего сообщества!</p>
+  </div>
 
-<div class="video-grid">
+  <div class="video-grid">
 
-<div class="video-card">
-<iframe src="https://www.youtube-nocookie.com/embed/mdSq9gOb-v8?start=178" title="Видео AMOGUS SERVER 1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-<div class="video-info">
-<span class="video-label" data-i18n="video_label">ВИДЕО</span>
-<h3 data-i18n="video_title">Моменты с канала</h3>
-<p data-i18n="video_description">Смотри видео прямо здесь!</p>
-</div>
-</div>
+    <div class="video-card">
+      <iframe src="https://www.youtube-nocookie.com/embed/mdSq9gOb-v8?start=178" title="Видео AMOGUS SERVER 1" loading="lazy" allowfullscreen></iframe>
+      <div class="video-info"><span class="video-label">ВИДЕО</span><h3>AMOGUS SERVER</h3><p data-i18n="video_description">Смотри видео прямо здесь!</p></div>
+    </div>
 
-<div class="video-card">
-<iframe src="https://www.youtube-nocookie.com/embed/W5GhzD344GA?start=2" title="Видео AMOGUS SERVER 2" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-<div class="video-info">
-<span class="video-label" data-i18n="video_label">ВИДЕО</span>
-<h3 data-i18n="video_title">Моменты с канала</h3>
-<p data-i18n="video_description">Смотри видео прямо здесь!</p>
-</div>
-</div>
+    <div class="video-card">
+      <iframe src="https://www.youtube-nocookie.com/embed/W5GhzD344GA?start=2" title="Видео AMOGUS SERVER 2" loading="lazy" allowfullscreen></iframe>
+      <div class="video-info"><span class="video-label">ВИДЕО</span><h3>AMOGUS SERVER</h3><p data-i18n="video_description">Смотри видео прямо здесь!</p></div>
+    </div>
 
-<div class="video-card">
-<iframe src="https://www.youtube-nocookie.com/embed/1bsvZwFdeC8?start=85" title="Видео AMOGUS SERVER 3" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-<div class="video-info">
-<span class="video-label" data-i18n="video_label">ВИДЕО</span>
-<h3 data-i18n="video_title">Моменты с канала</h3>
-<p data-i18n="video_description">Смотри видео прямо здесь!</p>
-</div>
-</div>
+    <div class="video-card">
+      <iframe src="https://www.youtube-nocookie.com/embed/1bsvZwFdeC8?start=85" title="Видео AMOGUS SERVER 3" loading="lazy" allowfullscreen></iframe>
+      <div class="video-info"><span class="video-label">ВИДЕО</span><h3>AMOGUS SERVER</h3><p data-i18n="video_description">Смотри видео прямо здесь!</p></div>
+    </div>
 
-<div class="video-card">
-<iframe src="https://www.youtube-nocookie.com/embed/srPBl_04-qI?start=43" title="Видео AMOGUS SERVER 4" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-<div class="video-info">
-<span class="video-label" data-i18n="video_label">ВИДЕО</span>
-<h3 data-i18n="video_title">Моменты с канала</h3>
-<p data-i18n="video_description">Смотри видео прямо здесь!</p>
-</div>
-</div>
+    <div class="video-card">
+      <iframe src="https://www.youtube-nocookie.com/embed/srPBl_04-qI?start=43" title="Видео AMOGUS SERVER 4" loading="lazy" allowfullscreen></iframe>
+      <div class="video-info"><span class="video-label">ВИДЕО</span><h3>AMOGUS SERVER</h3><p data-i18n="video_description">Смотри видео прямо здесь!</p></div>
+    </div>
 
-<div class="video-card">
-<iframe src="https://www.youtube-nocookie.com/embed/_Q4rs6B0Ghk?start=26" title="Видео AMOGUS SERVER 5" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-<div class="video-info">
-<span class="video-label" data-i18n="video_label">ВИДЕО</span>
-<h3 data-i18n="video_title">Моменты с канала</h3>
-<p data-i18n="video_description">Смотри видео прямо здесь!</p>
-</div>
-</div>
+    <div class="video-card">
+      <iframe src="https://www.youtube-nocookie.com/embed/_Q4rs6B0Ghk?start=26" title="Видео AMOGUS SERVER 5" loading="lazy" allowfullscreen></iframe>
+      <div class="video-info"><span class="video-label">ВИДЕО</span><h3>AMOGUS SERVER</h3><p data-i18n="video_description">Смотри видео прямо здесь!</p></div>
+    </div>
 
-</div>
+  </div>
 
-<h2 class="stream-title" data-i18n="stream_moment">🔴 МОМЕНТ СО СТРИМА</h2>
+  <h2 class="stream-title" data-i18n="stream_moment">🔴 МОМЕНТ СО СТРИМА</h2>
 
-<div class="stream-card">
-<div class="video-card">
-<iframe src="https://www.youtube-nocookie.com/embed/y3GzBHlI984?start=6" title="Стрим AMOGUS SERVER" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-<div class="video-info">
-<span class="video-label" data-i18n="stream_label">СТРИМ</span>
-<h3 data-i18n="stream_video_title">Прямой эфир AMOGUS SERVER</h3>
-<p data-i18n="stream_video_text">Запись трансляции с нашего YouTube-канала.</p>
-</div>
-</div>
-</div>
+  <div class="stream-card">
+    <div class="video-card">
+      <iframe src="https://www.youtube-nocookie.com/embed/y3GzBHlI984?start=6" title="Стрим AMOGUS SERVER" loading="lazy" allowfullscreen></iframe>
+      <div class="video-info">
+        <span class="video-label">СТРИМ</span>
+        <h3>AMOGUS SERVER</h3>
+        <p data-i18n="stream_video_text">Запись трансляции с нашего YouTube-канала.</p>
+      </div>
+    </div>
+  </div>
 
-<div class="gallery-button">
-<a class="btn" href="https://www.youtube.com/@amogus-grti" target="_blank" rel="noopener" data-i18n="watch_channel">Смотреть весь канал на YouTube</a>
-</div>
+  <div class="gallery-button">
+    <a class="btn" href="https://www.youtube.com/@amogus-grti" target="_blank" rel="noopener" data-i18n="watch_channel">Смотреть весь канал на YouTube</a>
+  </div>
 </section>
 
 <footer data-i18n="footer">AMOGUS SERVER · Сделано для сообщества 👾</footer>
@@ -569,65 +663,75 @@ onerror="this.style.display='none'">
 // ПЕРЕКЛЮЧЕНИЕ РАЗДЕЛОВ
 document.querySelectorAll('nav button[data-tab]').forEach(button=>{
   button.addEventListener('click',()=>{
-    document.querySelectorAll('.panel').forEach(panel=>{
-      panel.classList.remove('active');
-    });
-
+    document.querySelectorAll('.panel').forEach(panel=>panel.classList.remove('active'));
     const target=document.getElementById(button.dataset.tab);
     if(target) target.classList.add('active');
-
-    window.scrollTo({
-      top:document.querySelector('main').offsetTop,
-      behavior:'smooth'
-    });
+    window.scrollTo({top:document.querySelector('main').offsetTop,behavior:'smooth'});
   });
 });
 
-// СВЕТЯЩИЙСЯ КУРСОР
+// КУРСОР
 const glow=document.getElementById('cursor-glow');
 document.addEventListener('pointermove',event=>{
   glow.style.left=event.clientX+'px';
   glow.style.top=event.clientY+'px';
 });
 
-// СМЕНА ТЕМЫ
+// ТЕМЫ
+let currentLanguage='ru';
+
+const themeNames={
+  ru:{
+    purple:'фиолетовая',blue:'синяя',light:'светлая',
+    green:'зелёная',red:'красная',orange:'оранжевая',
+    black:'чёрная',yellow:'жёлтая',pink:'розовая'
+  },
+  en:{
+    purple:'purple',blue:'blue',light:'light',
+    green:'green',red:'red',orange:'orange',
+    black:'black',yellow:'yellow',pink:'pink'
+  }
+};
+
 function setTheme(theme){
-  if(!['purple','blue','light'].includes(theme)) theme='purple';
+  const valid=['purple','blue','light','green','red','orange','black','yellow','pink'];
+  if(!valid.includes(theme)) theme='purple';
 
   document.body.dataset.theme=theme;
 
-  try{
-    localStorage.setItem('amogus-theme',theme);
-  }catch(error){}
+  try{localStorage.setItem('amogus-theme',theme)}catch(e){}
 
-  const names={
-    ru:{purple:'фиолетовая',blue:'синяя',light:'светлая'},
-    en:{purple:'purple',blue:'blue',light:'light'}
-  };
+  document.querySelectorAll('[data-theme-choice]').forEach(button=>{
+    button.classList.toggle('selected',button.dataset.themeChoice===theme);
+  });
 
-  document.getElementById('theme-status').textContent =
-    currentLanguage==='ru'
-    ? 'Сейчас выбрана '+names.ru[theme]+' тема.'
-    : 'Current theme: '+names.en[theme]+'.';
+  const status=document.getElementById('theme-status');
+  if(status){
+    status.textContent=currentLanguage==='ru'
+      ?'Сейчас выбрана '+themeNames.ru[theme]+' тема.'
+      :'Current theme: '+themeNames.en[theme]+'.';
+  }
+
+  updateParticleColor();
 }
 
 let savedTheme='purple';
-try{
-  savedTheme=localStorage.getItem('amogus-theme')||'purple';
-}catch(error){}
+try{savedTheme=localStorage.getItem('amogus-theme')||'purple'}catch(e){}
+
+document.querySelectorAll('[data-theme-choice]').forEach(button=>{
+  button.addEventListener('click',()=>setTheme(button.dataset.themeChoice));
+});
 
 // ПЕРЕВОДЫ
 const translations={
 ru:{
 subtitle:'Твой космический уголок 👾',
-nav_home:'Главная',nav_rules:'Правила в ДС',
-nav_streams:'Стримы',nav_live:'Статус LIVE',
-nav_leaders:'Таблица лидеров',nav_community:'Сообщество',
-nav_settings:'Оформление',nav_updates:'Обновления',
-nav_notifications:'Уведомления',gallery_link:'Галерея',
-welcome:'Добро пожаловать!',
+nav_home:'Главная',nav_rules:'Правила в ДС',nav_streams:'Стримы',
+nav_live:'Статус LIVE',nav_leaders:'Таблица лидеров',
+nav_community:'Сообщество',nav_settings:'Оформление',
+nav_updates:'Обновления',nav_notifications:'Уведомления',
+gallery_link:'Галерея',welcome:'Добро пожаловать!',
 welcome_text:'Рады видеть тебя на AMOGUS SERVER. Здесь собраны наши площадки, трансляции и правила сообщества.',
-youtube_channel:'YouTube-канал',join_discord:'Войти в Discord',
 rules_title:'Правила в Discord',
 rule1:'Уважайте участников и администрацию.',
 rule2:'Запрещены оскорбления, травля и провокации.',
@@ -641,57 +745,42 @@ youtube_text:'Открывай канал, чтобы смотреть новы�
 open_channel:'Открыть канал',new_videos:'Новые видео',all_streams:'Все трансляции',
 youtube_hint:'Автоматические уведомления о новых видео и стримах пока не подключены.',
 streams_title:'Прямые эфиры',streams_text:'Переходи на площадку и смотри трансляции.',
-youtube_live:'Открыть YouTube-эфир',open_twitch:'Открыть Twitch',
-live_title:'🔴 Статус трансляций',
-live_text:'Проверяй наши площадки и переходи на прямые эфиры!',
-check_stream:'Проверить эфир',our_youtube:'Наш YouTube-канал',
-our_twitch:'Наш Twitch-канал',open_live:'Открыть эфир',
-live_hint:'Автоматическая проверка LIVE появится после подключения API и сервера. Сейчас кнопки открывают страницы трансляций.',
+live_title:'🔴 Статус трансляций',live_text:'Проверяй наши площадки и переходи на прямые эфиры!',
+check_stream:'Проверить эфир',open_live:'Открыть эфир',
+live_hint:'Автоматическая проверка LIVE требует подключения API и сервера.',
 leaders_title:'🏆 Зал славы AMOGUS SERVER',
 leaders_text:'Рейтинг зрителей по времени просмотра наших трансляций.',
 place:'Место',participant:'Участник',platform:'Площадка',watch_time:'Время',
-community_title:'Наше сообщество',discord_support:'Discord-поддержка',
-support_admin:'Поддержать / купить админку',
+community_title:'Наше сообщество',support_admin:'Поддержать / купить админку',
 settings_title:'🎨 Смена оформления',
-settings_text:'Выбери тему, которая тебе больше нравится. Твой выбор сохранится на этом устройстве.',
-purple:'🟣 Фиолетовая',blue:'🔵 Синяя',light:'⚪ Светлая',
+settings_text:'Выбери тему. Цвет фона, частиц и анимации тоже изменится!',
 updates_title:'📜 История обновлений',
 update1_title:'Новые функции AMOGUS SERVER',
-update1_text:'Добавлены статус стримов, живой анимированный фон и таблица лидеров.',
-update2_title:'Обновление оформления',
-update2_text:'Добавлены три цветовые темы и сохранение выбранного оформления.',
-update3_title:'Светящийся курсор',
-update3_text:'Добавлен плавный фиолетовый световой эффект за курсором.',
-update4_title:'Уведомления браузера',
-update4_text:'Добавлена возможность запросить разрешение на уведомления.',
-update5_title:'Галерея AMOGUS SERVER',
-update5_text:'Добавлены пять видео и запись стрима с YouTube.',
+update1_text:'Добавлены статус стримов, анимированный фон и таблица лидеров.',
+update2_title:'Девять тем оформления',
+update2_text:'Добавлены новые цвета и цветная анимация.',
+update3_title:'Уведомления браузера',
+update3_text:'Исправлена кнопка разрешения и тестового уведомления.',
 notifications_title:'🔔 Уведомления AMOGUS SERVER',
 notifications_text:'Разреши браузеру показывать уведомления от нашего сайта.',
 enable_notifications:'Включить уведомления',
-notifications_hint:'Сейчас можно проверить разрешение и показать тестовое уведомление. Автоматические оповещения о новых видео и начале эфиров YouTube и Twitch пока не подключены. Для них потребуется отдельный сервер.',
+notifications_hint:'После разрешения можно показать тестовое уведомление. Автоматические оповещения о новых видео и стримах пока не подключены.',
 gallery_title:'👾 ГАЛЕРЕЯ AMOGUS SERVER',
 gallery_text:'Лучшие моменты, видео и приключения нашего сообщества!',
-video_label:'ВИДЕО',video_title:'Моменты с канала',
 video_description:'Смотри видео прямо здесь!',
 stream_moment:'🔴 МОМЕНТ СО СТРИМА',
-stream_label:'СТРИМ',
-stream_video_title:'Прямой эфир AMOGUS SERVER',
 stream_video_text:'Запись трансляции с нашего YouTube-канала.',
 watch_channel:'Смотреть весь канал на YouTube',
-footer:'AMOGUS SERVER · Сделано для сообщества 👾',
-support_button:'Discord-поддержка'
+footer:'AMOGUS SERVER · Сделано для сообщества 👾'
 },
 en:{
 subtitle:'Your cosmic corner 👾',
-nav_home:'Home',nav_rules:'Discord Rules',
-nav_streams:'Streams',nav_live:'LIVE Status',
-nav_leaders:'Leaderboard',nav_community:'Community',
-nav_settings:'Themes',nav_updates:'Updates',
-nav_notifications:'Notifications',gallery_link:'Gallery',
-welcome:'Welcome!',
-welcome_text:'Welcome to AMOGUS SERVER. Here you can find our platforms, streams and community rules.',
-youtube_channel:'YouTube Channel',join_discord:'Join Discord',
+nav_home:'Home',nav_rules:'Discord Rules',nav_streams:'Streams',
+nav_live:'LIVE Status',nav_leaders:'Leaderboard',
+nav_community:'Community',nav_settings:'Themes',
+nav_updates:'Updates',nav_notifications:'Notifications',
+gallery_link:'Gallery',welcome:'Welcome!',
+welcome_text:'Welcome to AMOGUS SERVER. Find our platforms, streams and community rules here.',
 rules_title:'Discord Rules',
 rule1:'Respect all members and administrators.',
 rule2:'Insults, bullying and provocation are prohibited.',
@@ -705,181 +794,78 @@ youtube_text:'Visit the channel to watch new videos and check current streams.',
 open_channel:'Open Channel',new_videos:'New Videos',all_streams:'All Streams',
 youtube_hint:'Automatic notifications about new videos and streams are not connected yet.',
 streams_title:'Live Streams',streams_text:'Visit a platform to watch our streams.',
-youtube_live:'Open YouTube Live',open_twitch:'Open Twitch',
-live_title:'🔴 Stream Status',
-live_text:'Check our platforms and visit the live streams!',
-check_stream:'Check Stream',our_youtube:'Our YouTube Channel',
-our_twitch:'Our Twitch Channel',open_live:'Open Stream',
-live_hint:'Automatic LIVE checking will be available after connecting an API and server. The buttons currently open the streaming pages.',
+live_title:'🔴 Stream Status',live_text:'Check our platforms and visit the live streams!',
+check_stream:'Check Stream',open_live:'Open Stream',
+live_hint:'Automatic LIVE checking requires an API and server.',
 leaders_title:'🏆 AMOGUS SERVER Hall of Fame',
 leaders_text:'Viewer ranking by time spent watching our streams.',
 place:'Rank',participant:'Participant',platform:'Platform',watch_time:'Time',
-community_title:'Our Community',discord_support:'Discord Support',
-support_admin:'Support / Buy Admin',
+community_title:'Our Community',support_admin:'Support / Buy Admin',
 settings_title:'🎨 Change Theme',
-settings_text:'Choose your favourite theme. Your choice will be saved on this device.',
-purple:'🟣 Purple',blue:'🔵 Blue',light:'⚪ Light',
+settings_text:'Choose a theme. The background, particles and animation colours will change too!',
 updates_title:'📜 Update History',
 update1_title:'New AMOGUS SERVER Features',
 update1_text:'Stream status, animated background and leaderboard added.',
-update2_title:'Theme Update',
-update2_text:'Three colour themes and theme saving added.',
-update3_title:'Glowing Cursor',
-update3_text:'A smooth purple glowing cursor effect added.',
-update4_title:'Browser Notifications',
-update4_text:'The option to request browser notification permission added.',
-update5_title:'AMOGUS SERVER Gallery',
-update5_text:'Five videos and a YouTube stream recording added.',
+update2_title:'Nine Themes',
+update2_text:'New colours and colourful animations added.',
+update3_title:'Browser Notifications',
+update3_text:'The permission and test notification button has been fixed.',
 notifications_title:'🔔 AMOGUS SERVER Notifications',
 notifications_text:'Allow your browser to show notifications from our website.',
 enable_notifications:'Enable Notifications',
-notifications_hint:'You can currently test notification permission and show a sample notification. Automatic alerts for new videos and streams are not connected yet. A separate server is required.',
+notifications_hint:'After permission is granted, you can show a test notification. Automatic alerts for new videos and streams are not connected yet.',
 gallery_title:'👾 AMOGUS SERVER GALLERY',
 gallery_text:'The best moments, videos and adventures of our community!',
-video_label:'VIDEO',video_title:'Channel Moments',
 video_description:'Watch the video right here!',
 stream_moment:'🔴 STREAM MOMENT',
-stream_label:'STREAM',
-stream_video_title:'AMOGUS SERVER Live Stream',
 stream_video_text:'A recording of a stream from our YouTube channel.',
 watch_channel:'Watch the full YouTube channel',
-footer:'AMOGUS SERVER · Made for the community 👾',
-support_button:'Discord Support'
+footer:'AMOGUS SERVER · Made for the community 👾'
 }
 };
 
-let currentLanguage='ru';
-
 function changeLanguage(language){
   currentLanguage=language==='en'?'en':'ru';
-  const dictionary=translations[currentLanguage];
-
   document.documentElement.lang=currentLanguage;
 
   document.querySelectorAll('[data-i18n]').forEach(element=>{
     const key=element.dataset.i18n;
-    if(dictionary[key]!==undefined){
-      element.textContent=dictionary[key];
-    }
+    const value=translations[currentLanguage][key];
+    if(value!==undefined) element.textContent=value;
   });
 
-  const support=document.querySelector('.support-button');
-  support.textContent=dictionary.support_button;
+  document.querySelector('.support-button').textContent=
+    currentLanguage==='ru'?'Discord-поддержка':'Discord Support';
 
   document.getElementById('language-toggle').textContent=
     currentLanguage==='ru'?'RU / EN':'EN / RU';
 
-  try{
-    localStorage.setItem('amogus-language',currentLanguage);
-  }catch(error){}
+  try{localStorage.setItem('amogus-language',currentLanguage)}catch(e){}
 
   setTheme(document.body.dataset.theme||'purple');
   updateNotificationStatus();
   renderLeaderboard();
 }
 
-// По умолчанию русский язык
-// Сохранённый выбор применяется при следующем посещении.
 let savedLanguage='ru';
-try{
-  savedLanguage=localStorage.getItem('amogus-language')||'ru';
-}catch(error){}
+try{savedLanguage=localStorage.getItem('amogus-language')||'ru'}catch(e){}
 
 document.getElementById('language-toggle').addEventListener('click',()=>{
   changeLanguage(currentLanguage==='ru'?'en':'ru');
 });
 
-changeLanguage(savedLanguage);
-setTheme(savedTheme);
-
-document.querySelectorAll('[data-theme-choice]').forEach(button=>{
-  button.addEventListener('click',()=>{
-    setTheme(button.dataset.themeChoice);
-  });
-});
-
-// УВЕДОМЛЕНИЯ
-const notificationButton=document.getElementById('notification-button');
-const notificationStatus=document.getElementById('notification-status');
-
-function updateNotificationStatus(){
-  if(!('Notification' in window)){
-    notificationStatus.textContent=currentLanguage==='ru'
-      ?'Этот браузер не поддерживает уведомления.'
-      :'This browser does not support notifications.';
-    notificationButton.disabled=true;
-    return;
-  }
-
-  if(Notification.permission==='granted'){
-    notificationStatus.textContent=currentLanguage==='ru'
-      ?'Разрешение получено! Браузер разрешает уведомления.'
-      :'Permission granted! Your browser allows notifications.';
-    notificationButton.textContent=currentLanguage==='ru'
-      ?'Показать тестовое уведомление'
-      :'Show Test Notification';
-  }else if(Notification.permission==='denied'){
-    notificationStatus.textContent=currentLanguage==='ru'
-      ?'Уведомления заблокированы. Измени разрешение в настройках браузера.'
-      :'Notifications are blocked. Change permission in browser settings.';
-    notificationButton.textContent=currentLanguage==='ru'
-      ?'Уведомления заблокированы'
-      :'Notifications Blocked';
-  }else{
-    notificationStatus.textContent=currentLanguage==='ru'
-      ?'Уведомления пока не включены.'
-      :'Notifications are not enabled yet.';
-    notificationButton.textContent=currentLanguage==='ru'
-      ?'Включить уведомления'
-      :'Enable Notifications';
-  }
-}
-
-notificationButton.addEventListener('click',async()=>{
-  if(!('Notification' in window)){
-    updateNotificationStatus();
-    return;
-  }
-
-  if(!window.isSecureContext){
-    notificationStatus.textContent=currentLanguage==='ru'
-      ?'Для уведомлений нужен защищённый адрес HTTPS.'
-      :'A secure HTTPS address is required for notifications.';
-    return;
-  }
-
-  if(Notification.permission==='default'){
-    try{
-      await Notification.requestPermission();
-    }catch(error){
-      notificationStatus.textContent=currentLanguage==='ru'
-        ?'Не удалось запросить разрешение.'
-        :'Could not request permission.';
-      return;
-    }
-  }
-
-  if(Notification.permission==='granted'){
-    try{
-      new Notification('AMOGUS SERVER 👾',{
-        body:currentLanguage==='ru'
-          ?'Уведомления браузера включены! Добро пожаловать!'
-          :'Browser notifications are enabled! Welcome!'
-      });
-    }catch(error){}
-  }
-
-  updateNotificationStatus();
-});
-
-updateNotificationStatus();
-
-// ЖИВОЙ ФОН С ЧАСТИЦАМИ
+// АНИМИРОВАННЫЕ ЧАСТИЦЫ
 const canvas=document.getElementById('particles');
 const ctx=canvas.getContext('2d');
 let particles=[];
+let particleColor='#c4a8ff';
+let animationFrame=null;
 
-function resizeParticles(){
+function updateParticleColor(){
+  particleColor=getComputedStyle(document.body).getPropertyValue('--particle').trim()||'#c4a8ff';
+}
+
+function resizeCanvas(){
   const ratio=Math.min(window.devicePixelRatio||1,2);
   canvas.width=window.innerWidth*ratio;
   canvas.height=window.innerHeight*ratio;
@@ -887,11 +873,14 @@ function resizeParticles(){
   canvas.style.height=window.innerHeight+'px';
   ctx.setTransform(ratio,0,0,ratio,0,0);
 
-  particles=Array.from({length:45},()=>({
+  const count=Math.min(85,Math.max(35,Math.floor(window.innerWidth/15)));
+  particles=Array.from({length:count},()=>({
     x:Math.random()*window.innerWidth,
     y:Math.random()*window.innerHeight,
-    size:Math.random()*2.5+1,
-    speed:Math.random()*0.5+0.2
+    size:Math.random()*2.8+0.7,
+    speed:Math.random()*0.65+0.15,
+    drift:(Math.random()-.5)*.45,
+    alpha:Math.random()*.55+.25
   }));
 }
 
@@ -900,39 +889,42 @@ function drawParticles(){
 
   particles.forEach(p=>{
     p.y-=p.speed;
+    p.x+=p.drift;
 
     if(p.y<-10){
       p.y=window.innerHeight+10;
       p.x=Math.random()*window.innerWidth;
     }
+    if(p.x<-10)p.x=window.innerWidth+10;
+    if(p.x>window.innerWidth+10)p.x=-10;
 
     ctx.beginPath();
     ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
-    ctx.fillStyle='#a78bfa';
-    ctx.shadowBlur=12;
-    ctx.shadowColor='#8b5cf6';
+    ctx.globalAlpha=p.alpha;
+    ctx.fillStyle=particleColor;
+    ctx.shadowBlur=15;
+    ctx.shadowColor=particleColor;
     ctx.fill();
   });
 
+  ctx.globalAlpha=1;
   ctx.shadowBlur=0;
-  requestAnimationFrame(drawParticles);
+  animationFrame=requestAnimationFrame(drawParticles);
 }
 
-resizeParticles();
-window.addEventListener('resize',resizeParticles);
+resizeCanvas();
+updateParticleColor();
+window.addEventListener('resize',resizeCanvas);
 
-if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-  drawParticles();
-}
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+if(!reducedMotion.matches) drawParticles();
 
 // ТАБЛИЦА ЛИДЕРОВ
-// Пока пустая: настоящие результаты требуют отдельной системы учёта.
 const leaderboardData=[];
 
 function renderLeaderboard(){
   const tbody=document.getElementById('leaderboard-body');
   const status=document.getElementById('leaderboard-status');
-
   if(!tbody||!status)return;
 
   tbody.innerHTML='';
@@ -943,44 +935,171 @@ function renderLeaderboard(){
     cell.colSpan=4;
     cell.className='leader-empty';
     cell.textContent=currentLanguage==='ru'
-      ?'🏆 Пока никто не попал в рейтинг. Будь первым!'
-      :'🏆 No one is on the leaderboard yet. Be the first!';
+      ?'🏆 Пока нет участников в рейтинге.'
+      :'🏆 There are no participants in the ranking yet.';
     row.appendChild(cell);
     tbody.appendChild(row);
 
     status.textContent=currentLanguage==='ru'
-      ?'Рейтинг ожидает подключения системы учёта просмотров.'
-      :'The leaderboard is waiting for a viewing-time tracking system.';
+      ?'Для настоящего рейтинга нужна система учёта времени просмотра.'
+      :'A real leaderboard requires a watch-time tracking system.';
     return;
   }
 
-  const sorted=[...leaderboardData].sort((a,b)=>b.minutes-a.minutes);
-
-  sorted.forEach((user,index)=>{
+  [...leaderboardData].sort((a,b)=>b.minutes-a.minutes).forEach((user,index)=>{
     const row=document.createElement('tr');
-    const values=[
-      ['#'+(index+1),'leader-rank'],
-      [user.name,''],
-      [user.platform,''],
-      [Math.floor(user.minutes/60)+' h '+(user.minutes%60)+' min','']
-    ];
-
-    values.forEach(([value,className])=>{
+    [
+      '#'+(index+1),
+      user.name,
+      user.platform,
+      Math.floor(user.minutes/60)+' h '+(user.minutes%60)+' min'
+    ].forEach((value,i)=>{
       const cell=document.createElement('td');
       cell.textContent=value;
-      cell.className=className;
+      if(i===0)cell.className='leader-rank';
       row.appendChild(cell);
     });
-
     tbody.appendChild(row);
   });
-
-  status.textContent=currentLanguage==='ru'
-    ?'Всего участников в рейтинге: '+sorted.length
-    :'Total participants: '+sorted.length;
 }
 
+// УВЕДОМЛЕНИЯ — ИСПРАВЛЕННАЯ ВЕРСИЯ
+const notificationButton=document.getElementById('notification-button');
+const notificationStatus=document.getElementById('notification-status');
+
+function notificationText(ru,en){
+  return currentLanguage==='ru'?ru:en;
+}
+
+function updateNotificationStatus(){
+  notificationButton.disabled=false;
+
+  if(!('Notification' in window)){
+    notificationButton.disabled=true;
+    notificationButton.textContent=notificationText(
+      'Уведомления не поддерживаются',
+      'Notifications not supported'
+    );
+    notificationStatus.textContent=notificationText(
+      'Этот браузер не поддерживает системные уведомления.',
+      'This browser does not support system notifications.'
+    );
+    return;
+  }
+
+  if(!window.isSecureContext){
+    notificationStatus.textContent=notificationText(
+      'Для уведомлений нужен HTTPS. Открой сайт через GitHub Pages, а не через локальный файл.',
+      'Notifications require HTTPS. Open the site through GitHub Pages, not as a local file.'
+    );
+    notificationButton.textContent=notificationText(
+      'Нужен HTTPS',
+      'HTTPS required'
+    );
+    return;
+  }
+
+  if(Notification.permission==='granted'){
+    notificationButton.textContent=notificationText(
+      'Показать тестовое уведомление',
+      'Show test notification'
+    );
+    notificationStatus.textContent=notificationText(
+      '✅ Уведомления разрешены! Нажми кнопку, чтобы проверить их.',
+      '✅ Notifications are allowed! Press the button to test them.'
+    );
+  }else if(Notification.permission==='denied'){
+    notificationButton.textContent=notificationText(
+      'Уведомления заблокированы',
+      'Notifications blocked'
+    );
+    notificationStatus.textContent=notificationText(
+      'Браузер заблокировал уведомления. Нажми на значок настроек сайта рядом с адресом сайта, открой настройки разрешений и включи уведомления.',
+      'Your browser blocked notifications. Open site permissions near the address bar and allow notifications.'
+    );
+  }else{
+    notificationButton.textContent=notificationText(
+      'Включить уведомления',
+      'Enable notifications'
+    );
+    notificationStatus.textContent=notificationText(
+      'Нажми кнопку и разреши уведомления во всплывающем окне браузера.',
+      'Press the button and allow notifications in your browser popup.'
+    );
+  }
+}
+
+function showTestNotification(){
+  try{
+    const notification=new Notification('AMOGUS SERVER 👾',{
+      body:notificationText(
+        'Уведомления работают! Добро пожаловать на AMOGUS SERVER!',
+        'Notifications work! Welcome to AMOGUS SERVER!'
+      ),
+      icon:'amogus_icon.png',
+      tag:'amogus-test-notification'
+    });
+
+    notification.onclick=()=>{
+      window.focus();
+      notification.close();
+    };
+
+    notificationStatus.textContent=notificationText(
+      '✅ Тестовое уведомление отправлено браузером.',
+      '✅ Test notification sent by the browser.'
+    );
+  }catch(error){
+    notificationStatus.textContent=notificationText(
+      'Не удалось показать уведомление. Проверь настройки браузера.',
+      'Could not show the notification. Check your browser settings.'
+    );
+  }
+}
+
+notificationButton.addEventListener('click',async()=>{
+  if(!('Notification' in window)){
+    updateNotificationStatus();
+    return;
+  }
+
+  if(!window.isSecureContext){
+    updateNotificationStatus();
+    return;
+  }
+
+  if(Notification.permission==='granted'){
+    showTestNotification();
+    return;
+  }
+
+  if(Notification.permission==='denied'){
+    updateNotificationStatus();
+    return;
+  }
+
+  try{
+    const permission=await Notification.requestPermission();
+
+    if(permission==='granted'){
+      updateNotificationStatus();
+      showTestNotification();
+    }else{
+      updateNotificationStatus();
+    }
+  }catch(error){
+    notificationStatus.textContent=notificationText(
+      'Браузер не смог запросить разрешение. Проверь настройки сайта.',
+      'The browser could not request permission. Check site settings.'
+    );
+  }
+});
+
+// СТАРТ
+changeLanguage(savedLanguage);
+setTheme(savedTheme);
 renderLeaderboard();
+updateNotificationStatus();
 </script>
 
 </body>
