@@ -57,7 +57,7 @@ body[data-theme="light"] .video-info h3{color:#51328b}
 body[data-theme="light"] .video-card{background:var(--card)}
 
 header{
-  padding:42px 18px 26px;
+  padding:75px 18px 26px;
   text-align:center;
   position:relative;
   z-index:1;
@@ -113,6 +113,34 @@ h2{margin-top:0;color:var(--purple)}
   border-radius:8px;
 }
 .hint{color:var(--muted);font-size:.92rem}
+
+/* КНОПКИ В ЛЕВОМ ВЕРХНЕМ УГЛУ */
+.fixed-tools{
+  position:fixed;
+  top:12px;
+  left:12px;
+  z-index:10000;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.fixed-tools button,
+.fixed-tools a{
+  text-align:center;
+  padding:10px 14px;
+  border-radius:12px;
+  box-shadow:0 5px 20px #0006;
+  font-size:14px;
+}
+.support-button{
+  background:linear-gradient(135deg,#5865F2,#3946bd);
+  border:1px solid #8790ff;
+  color:white;
+}
+.language-button{
+  background:linear-gradient(135deg,#38266c,#192f55);
+  color:white;
+}
 
 /* НАСТРОЙКИ ТЕМЫ */
 .theme-options{
@@ -238,12 +266,16 @@ footer{
 .leader-empty{text-align:center;padding:22px;color:var(--muted)}
 
 @media(max-width:600px){
+  header{padding-top:100px}
+  .fixed-tools{top:8px;left:8px}
+  .fixed-tools button,.fixed-tools a{
+    padding:8px 10px;font-size:12px;
+  }
   .panel{padding:18px}
   nav{gap:7px}
   button,.btn{padding:10px 12px;font-size:.9rem}
   .leaderboard th,.leaderboard td{padding:10px 7px;font-size:.85rem}
 }
-
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{
     animation-duration:.01ms!important;
@@ -260,6 +292,20 @@ footer{
 </head>
 
 <body>
+
+<!-- ПОСТОЯННЫЕ КНОПКИ -->
+<div class="fixed-tools">
+  <a class="btn support-button"
+     href="https://discord.gg/yktB5xw5Cy"
+     target="_blank" rel="noopener"
+     data-ru="Discord-поддержка"
+     data-en="Discord Support">Discord-поддержка</a>
+
+  <button class="language-button"
+          id="language-toggle"
+          type="button">RU / EN</button>
+</div>
+
 <div id="cursor-glow"></div>
 <canvas id="particles"></canvas>
 
@@ -267,189 +313,174 @@ footer{
 <img class="logo" src="amogus_icon.png" alt="AMOGUS SERVER"
 onerror="this.style.display='none'">
 <h1>AMOGUS SERVER</h1>
-<div class="sub">Твой космический уголок 👾</div>
+<div class="sub" data-i18n="subtitle">Твой космический уголок 👾</div>
 </header>
 
 <nav>
-<button data-tab="home">Главная</button>
-<button data-tab="rules">Правила в ДС</button>
+<button data-tab="home" data-i18n="nav_home">Главная</button>
+<button data-tab="rules" data-i18n="nav_rules">Правила в ДС</button>
 <button data-tab="youtube">YouTube</button>
-<button data-tab="streams">Стримы</button>
-<button data-tab="stream-status">Статус LIVE</button>
-<button data-tab="leaderboard">Таблица лидеров</button>
-<button data-tab="community">Сообщество</button>
-<button data-tab="settings">Оформление</button>
-<button data-tab="updates">Обновления</button>
-<button data-tab="notifications">Уведомления</button>
-<a class="btn" href="#gallery">Галерея</a>
+<button data-tab="streams" data-i18n="nav_streams">Стримы</button>
+<button data-tab="stream-status" data-i18n="nav_live">Статус LIVE</button>
+<button data-tab="leaderboard" data-i18n="nav_leaders">Таблица лидеров</button>
+<button data-tab="community" data-i18n="nav_community">Сообщество</button>
+<button data-tab="settings" data-i18n="nav_settings">Оформление</button>
+<button data-tab="updates" data-i18n="nav_updates">Обновления</button>
+<button data-tab="notifications" data-i18n="nav_notifications">Уведомления</button>
+<a class="btn" href="#gallery" data-i18n="gallery_link">Галерея</a>
 </nav>
 
 <main>
 
 <section id="home" class="panel active">
-<h2>Добро пожаловать!</h2>
-<p>Рады видеть тебя на AMOGUS SERVER. Здесь собраны наши площадки, трансляции и правила сообщества.</p>
+<h2 data-i18n="welcome">Добро пожаловать!</h2>
+<p data-i18n="welcome_text">Рады видеть тебя на AMOGUS SERVER. Здесь собраны наши площадки, трансляции и правила сообщества.</p>
 <div class="links">
-<a class="btn" href="https://www.youtube.com/@amogus-grti" target="_blank" rel="noopener">YouTube-канал</a>
+<a class="btn" href="https://www.youtube.com/@amogus-grti" target="_blank" rel="noopener" data-i18n="youtube_channel">YouTube-канал</a>
 <a class="btn" href="https://www.twitch.tv/amogus_123455" target="_blank" rel="noopener">Twitch</a>
-<a class="btn" href="https://discord.gg/ExMargXeHF" target="_blank" rel="noopener">Войти в Discord</a>
+<a class="btn" href="https://discord.gg/ExMargXeHF" target="_blank" rel="noopener" data-i18n="join_discord">Войти в Discord</a>
 </div>
 </section>
 
 <section id="rules" class="panel">
-<h2>Правила в Discord</h2>
-<div class="rule"><b>1.1</b> Уважайте участников и администрацию.</div>
-<div class="rule"><b>1.2</b> Запрещены оскорбления, травля и провокации.</div>
-<div class="rule"><b>1.3</b> Не спамьте, не злоупотребляйте упоминаниями и рекламой.</div>
-<div class="rule"><b>1.4</b> Не публикуйте запрещённый контент и подозрительные ссылки.</div>
-<div class="rule"><b>1.5</b> Используйте каналы по назначению.</div>
-<div class="rule"><b>2.1</b> Выполняйте законные требования администрации.</div>
-<div class="rule"><b>2.2</b> Незнание правил не освобождает от ответственности.</div>
-<p class="hint">За нарушения возможны предупреждение, мут, кик или бан — в зависимости от ситуации.</p>
+<h2 data-i18n="rules_title">Правила в Discord</h2>
+<div class="rule"><b>1.1</b> <span data-i18n="rule1">Уважайте участников и администрацию.</span></div>
+<div class="rule"><b>1.2</b> <span data-i18n="rule2">Запрещены оскорбления, травля и провокации.</span></div>
+<div class="rule"><b>1.3</b> <span data-i18n="rule3">Не спамьте, не злоупотребляйте упоминаниями и рекламой.</span></div>
+<div class="rule"><b>1.4</b> <span data-i18n="rule4">Не публикуйте запрещённый контент и подозрительные ссылки.</span></div>
+<div class="rule"><b>1.5</b> <span data-i18n="rule5">Используйте каналы по назначению.</span></div>
+<div class="rule"><b>2.1</b> <span data-i18n="rule6">Выполняйте законные требования администрации.</span></div>
+<div class="rule"><b>2.2</b> <span data-i18n="rule7">Незнание правил не освобождает от ответственности.</span></div>
+<p class="hint" data-i18n="rules_hint">За нарушения возможны предупреждение, мут, кик или бан — в зависимости от ситуации.</p>
 </section>
 
 <section id="youtube" class="panel">
 <h2>YouTube</h2>
-<p>Открывай канал, чтобы смотреть новые ролики и проверять актуальные трансляции.</p>
+<p data-i18n="youtube_text">Открывай канал, чтобы смотреть новые ролики и проверять актуальные трансляции.</p>
 <div class="links">
-<a class="btn" href="https://www.youtube.com/@amogus-grti" target="_blank" rel="noopener">Открыть канал</a>
-<a class="btn" href="https://www.youtube.com/@amogus-grti/videos" target="_blank" rel="noopener">Новые видео</a>
-<a class="btn" href="https://www.youtube.com/@amogus-grti/streams" target="_blank" rel="noopener">Все трансляции</a>
+<a class="btn" href="https://www.youtube.com/@amogus-grti" target="_blank" rel="noopener" data-i18n="open_channel">Открыть канал</a>
+<a class="btn" href="https://www.youtube.com/@amogus-grti/videos" target="_blank" rel="noopener" data-i18n="new_videos">Новые видео</a>
+<a class="btn" href="https://www.youtube.com/@amogus-grti/streams" target="_blank" rel="noopener" data-i18n="all_streams">Все трансляции</a>
 </div>
-<p class="hint">Автоматические уведомления о новых видео и стримах пока не подключены.</p>
+<p class="hint" data-i18n="youtube_hint">Автоматические уведомления о новых видео и стримах пока не подключены.</p>
 </section>
 
 <section id="streams" class="panel">
-<h2>Прямые эфиры</h2>
-<p>Переходи на площадку и смотри трансляции.</p>
+<h2 data-i18n="streams_title">Прямые эфиры</h2>
+<p data-i18n="streams_text">Переходи на площадку и смотри трансляции.</p>
 <div class="links">
-<a class="btn" href="https://www.youtube.com/@amogus-grti/live" target="_blank" rel="noopener">Открыть YouTube-эфир</a>
-<a class="btn" href="https://www.twitch.tv/amogus_123455" target="_blank" rel="noopener">Открыть Twitch</a>
+<a class="btn" href="https://www.youtube.com/@amogus-grti/live" target="_blank" rel="noopener" data-i18n="youtube_live">Открыть YouTube-эфир</a>
+<a class="btn" href="https://www.twitch.tv/amogus_123455" target="_blank" rel="noopener" data-i18n="open_twitch">Открыть Twitch</a>
 </div>
 </section>
 
-<!-- СТАТУС СТРИМОВ -->
 <section id="stream-status" class="panel">
-<h2>🔴 Статус трансляций</h2>
-<p>Проверяй наши площадки и переходи на прямые эфиры!</p>
+<h2 data-i18n="live_title">🔴 Статус трансляций</h2>
+<p data-i18n="live_text">Проверяй наши площадки и переходи на прямые эфиры!</p>
 
 <div class="live-grid">
   <div class="live-card">
     <h3>▶ YouTube</h3>
-    <span class="live-indicator">Проверить эфир</span>
-    <p class="hint">Наш YouTube-канал</p>
-    <a class="btn" href="https://www.youtube.com/@amogus-grti/live"
-       target="_blank" rel="noopener">Открыть эфир</a>
+    <span class="live-indicator" data-i18n="check_stream">Проверить эфир</span>
+    <p class="hint" data-i18n="our_youtube">Наш YouTube-канал</p>
+    <a class="btn" href="https://www.youtube.com/@amogus-grti/live" target="_blank" rel="noopener" data-i18n="open_live">Открыть эфир</a>
   </div>
 
   <div class="live-card">
     <h3>🟣 Twitch</h3>
-    <span class="live-indicator">Проверить эфир</span>
-    <p class="hint">Наш Twitch-канал</p>
-    <a class="btn" href="https://www.twitch.tv/amogus_123455"
-       target="_blank" rel="noopener">Открыть Twitch</a>
+    <span class="live-indicator" data-i18n="check_stream">Проверить эфир</span>
+    <p class="hint" data-i18n="our_twitch">Наш Twitch-канал</p>
+    <a class="btn" href="https://www.twitch.tv/amogus_123455" target="_blank" rel="noopener" data-i18n="open_twitch">Открыть Twitch</a>
   </div>
 </div>
 
-<p class="hint">
-Автоматическая проверка LIVE появится после подключения API и сервера.
-Сейчас кнопки открывают страницы трансляций.
-</p>
+<p class="hint" data-i18n="live_hint">Автоматическая проверка LIVE появится после подключения API и сервера. Сейчас кнопки открывают страницы трансляций.</p>
 </section>
 
-<!-- ТАБЛИЦА ЛИДЕРОВ -->
 <section id="leaderboard" class="panel">
-<h2>🏆 Зал славы AMOGUS SERVER</h2>
-<p>Рейтинг зрителей по времени просмотра наших трансляций.</p>
+<h2 data-i18n="leaders_title">🏆 Зал славы AMOGUS SERVER</h2>
+<p data-i18n="leaders_text">Рейтинг зрителей по времени просмотра наших трансляций.</p>
 
 <div class="leaderboard-wrap">
 <table class="leaderboard">
 <thead>
 <tr>
-<th>Место</th>
-<th>Участник</th>
-<th>Площадка</th>
-<th>Время</th>
+<th data-i18n="place">Место</th>
+<th data-i18n="participant">Участник</th>
+<th data-i18n="platform">Площадка</th>
+<th data-i18n="watch_time">Время</th>
 </tr>
 </thead>
 <tbody id="leaderboard-body"></tbody>
 </table>
 </div>
 
-<p class="hint" id="leaderboard-status">
-Пока нет подтверждённых данных о времени просмотра.
-</p>
+<p class="hint" id="leaderboard-status">Пока нет подтверждённых данных о времени просмотра.</p>
 </section>
 
 <section id="community" class="panel">
-<h2>Наше сообщество</h2>
+<h2 data-i18n="community_title">Наше сообщество</h2>
 <div class="links">
 <a class="btn" href="https://discord.gg/ExMargXeHF" target="_blank" rel="noopener">Discord</a>
-<a class="btn" href="https://max.ru/u/f9LHodD0cOJ8_lF3WDi9Sx7DNrjO0AXQmRvzuKp8NyktGtmXMvus9UeL_30" target="_blank" rel="noopener">Поддержка в MAX</a>
-<a class="btn" href="https://www.donationalerts.com/r/amongus_vadim" target="_blank" rel="noopener">Поддержать / купить админку</a>
+<a class="btn" href="https://discord.gg/yktB5xw5Cy" target="_blank" rel="noopener" data-i18n="discord_support">Discord-поддержка</a>
+<a class="btn" href="https://www.donationalerts.com/r/amongus_vadim" target="_blank" rel="noopener" data-i18n="support_admin">Поддержать / купить админку</a>
 </div>
 </section>
 
 <section id="settings" class="panel">
-<h2>🎨 Смена оформления</h2>
-<p>Выбери тему, которая тебе больше нравится. Твой выбор сохранится на этом устройстве.</p>
+<h2 data-i18n="settings_title">🎨 Смена оформления</h2>
+<p data-i18n="settings_text">Выбери тему, которая тебе больше нравится. Твой выбор сохранится на этом устройстве.</p>
 
 <div class="theme-options">
-<button class="theme-btn" data-theme-choice="purple">
-<span class="theme-dot purple-dot"></span>Фиолетовая
-</button>
-<button class="theme-btn" data-theme-choice="blue">
-<span class="theme-dot blue-dot"></span>Синяя
-</button>
-<button class="theme-btn" data-theme-choice="light">
-<span class="theme-dot light-dot"></span>Светлая
-</button>
+<button class="theme-btn" data-theme-choice="purple" data-i18n="purple">🟣 Фиолетовая</button>
+<button class="theme-btn" data-theme-choice="blue" data-i18n="blue">🔵 Синяя</button>
+<button class="theme-btn" data-theme-choice="light" data-i18n="light">⚪ Светлая</button>
 </div>
 <p class="hint" id="theme-status">Сейчас выбрана фиолетовая тема.</p>
 </section>
 
 <section id="updates" class="panel">
-<h2>📜 История обновлений</h2>
+<h2 data-i18n="updates_title">📜 История обновлений</h2>
 
 <div class="update-item">
 <div class="update-date">02.12.2026</div>
-<h3>Новые функции AMOGUS SERVER</h3>
-<p>Добавлены статус стримов, живой анимированный фон и таблица лидеров.</p>
+<h3 data-i18n="update1_title">Новые функции AMOGUS SERVER</h3>
+<p data-i18n="update1_text">Добавлены статус стримов, живой анимированный фон и таблица лидеров.</p>
 </div>
 
 <div class="update-item">
 <div class="update-date">02.12.2026</div>
-<h3>Обновление оформления</h3>
-<p>Добавлены три цветовые темы и сохранение выбранного оформления.</p>
+<h3 data-i18n="update2_title">Обновление оформления</h3>
+<p data-i18n="update2_text">Добавлены три цветовые темы и сохранение выбранного оформления.</p>
 </div>
 
 <div class="update-item">
 <div class="update-date">02.12.2026</div>
-<h3>Светящийся курсор</h3>
-<p>Добавлен плавный фиолетовый световой эффект за курсором.</p>
+<h3 data-i18n="update3_title">Светящийся курсор</h3>
+<p data-i18n="update3_text">Добавлен плавный фиолетовый световой эффект за курсором.</p>
 </div>
 
 <div class="update-item">
 <div class="update-date">02.12.2026</div>
-<h3>Уведомления браузера</h3>
-<p>Добавлена возможность запросить разрешение на уведомления.</p>
+<h3 data-i18n="update4_title">Уведомления браузера</h3>
+<p data-i18n="update4_text">Добавлена возможность запросить разрешение на уведомления.</p>
 </div>
 
 <div class="update-item">
 <div class="update-date">02.12.2026</div>
-<h3>Галерея AMOGUS SERVER</h3>
-<p>Добавлены пять видео и запись стрима с YouTube.</p>
+<h3 data-i18n="update5_title">Галерея AMOGUS SERVER</h3>
+<p data-i18n="update5_text">Добавлены пять видео и запись стрима с YouTube.</p>
 </div>
 </section>
 
 <section id="notifications" class="panel">
-<h2>🔔 Уведомления AMOGUS SERVER</h2>
-<p>Разреши браузеру показывать уведомления от нашего сайта.</p>
+<h2 data-i18n="notifications_title">🔔 Уведомления AMOGUS SERVER</h2>
+<p data-i18n="notifications_text">Разреши браузеру показывать уведомления от нашего сайта.</p>
 
-<button id="notification-button">Включить уведомления</button>
+<button id="notification-button" data-i18n="enable_notifications">Включить уведомления</button>
 <p class="hint" id="notification-status">Уведомления пока не включены.</p>
 
-<p class="hint">
+<p class="hint" data-i18n="notifications_hint">
 Сейчас можно проверить разрешение и показать тестовое уведомление.
 Автоматические оповещения о новых видео и начале эфиров YouTube и Twitch
 пока не подключены. Для них потребуется отдельный сервер.
@@ -461,97 +492,78 @@ onerror="this.style.display='none'">
 <!-- ГАЛЕРЕЯ -->
 <section class="gallery" id="gallery">
 <div class="gallery-heading">
-<h2>👾 ГАЛЕРЕЯ AMOGUS SERVER</h2>
-<p>Лучшие моменты, видео и приключения нашего сообщества!</p>
+<h2 data-i18n="gallery_title">👾 ГАЛЕРЕЯ AMOGUS SERVER</h2>
+<p data-i18n="gallery_text">Лучшие моменты, видео и приключения нашего сообщества!</p>
 </div>
 
 <div class="video-grid">
 
 <div class="video-card">
-<iframe src="https://www.youtube-nocookie.com/embed/mdSq9gOb-v8?start=178"
-title="Видео AMOGUS SERVER 1" loading="lazy"
-allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/mdSq9gOb-v8?start=178" title="Видео AMOGUS SERVER 1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 <div class="video-info">
-<span class="video-label">ВИДЕО</span>
-<h3>Моменты с канала</h3>
-<p>Смотри видео прямо здесь!</p>
+<span class="video-label" data-i18n="video_label">ВИДЕО</span>
+<h3 data-i18n="video_title">Моменты с канала</h3>
+<p data-i18n="video_description">Смотри видео прямо здесь!</p>
 </div>
 </div>
 
 <div class="video-card">
-<iframe src="https://www.youtube-nocookie.com/embed/W5GhzD344GA?start=2"
-title="Видео AMOGUS SERVER 2" loading="lazy"
-allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/W5GhzD344GA?start=2" title="Видео AMOGUS SERVER 2" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 <div class="video-info">
-<span class="video-label">ВИДЕО</span>
-<h3>Моменты с канала</h3>
-<p>Смотри видео прямо здесь!</p>
+<span class="video-label" data-i18n="video_label">ВИДЕО</span>
+<h3 data-i18n="video_title">Моменты с канала</h3>
+<p data-i18n="video_description">Смотри видео прямо здесь!</p>
 </div>
 </div>
 
 <div class="video-card">
-<iframe src="https://www.youtube-nocookie.com/embed/1bsvZwFdeC8?start=85"
-title="Видео AMOGUS SERVER 3" loading="lazy"
-allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/1bsvZwFdeC8?start=85" title="Видео AMOGUS SERVER 3" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 <div class="video-info">
-<span class="video-label">ВИДЕО</span>
-<h3>Моменты с канала</h3>
-<p>Смотри видео прямо здесь!</p>
+<span class="video-label" data-i18n="video_label">ВИДЕО</span>
+<h3 data-i18n="video_title">Моменты с канала</h3>
+<p data-i18n="video_description">Смотри видео прямо здесь!</p>
 </div>
 </div>
 
 <div class="video-card">
-<iframe src="https://www.youtube-nocookie.com/embed/srPBl_04-qI?start=43"
-title="Видео AMOGUS SERVER 4" loading="lazy"
-allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/srPBl_04-qI?start=43" title="Видео AMOGUS SERVER 4" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 <div class="video-info">
-<span class="video-label">ВИДЕО</span>
-<h3>Моменты с канала</h3>
-<p>Смотри видео прямо здесь!</p>
+<span class="video-label" data-i18n="video_label">ВИДЕО</span>
+<h3 data-i18n="video_title">Моменты с канала</h3>
+<p data-i18n="video_description">Смотри видео прямо здесь!</p>
 </div>
 </div>
 
 <div class="video-card">
-<iframe src="https://www.youtube-nocookie.com/embed/_Q4rs6B0Ghk?start=26"
-title="Видео AMOGUS SERVER 5" loading="lazy"
-allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/_Q4rs6B0Ghk?start=26" title="Видео AMOGUS SERVER 5" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 <div class="video-info">
-<span class="video-label">ВИДЕО</span>
-<h3>Моменты с канала</h3>
-<p>Смотри видео прямо здесь!</p>
+<span class="video-label" data-i18n="video_label">ВИДЕО</span>
+<h3 data-i18n="video_title">Моменты с канала</h3>
+<p data-i18n="video_description">Смотри видео прямо здесь!</p>
 </div>
 </div>
 
 </div>
 
-<h2 class="stream-title">🔴 МОМЕНТ СО СТРИМА</h2>
+<h2 class="stream-title" data-i18n="stream_moment">🔴 МОМЕНТ СО СТРИМА</h2>
 
 <div class="stream-card">
 <div class="video-card">
-<iframe src="https://www.youtube-nocookie.com/embed/y3GzBHlI984?start=6"
-title="Стрим AMOGUS SERVER" loading="lazy"
-allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/y3GzBHlI984?start=6" title="Стрим AMOGUS SERVER" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 <div class="video-info">
-<span class="video-label">СТРИМ</span>
-<h3>Прямой эфир AMOGUS SERVER</h3>
-<p>Запись трансляции с нашего YouTube-канала.</p>
+<span class="video-label" data-i18n="stream_label">СТРИМ</span>
+<h3 data-i18n="stream_video_title">Прямой эфир AMOGUS SERVER</h3>
+<p data-i18n="stream_video_text">Запись трансляции с нашего YouTube-канала.</p>
 </div>
 </div>
 </div>
 
 <div class="gallery-button">
-<a class="btn" href="https://www.youtube.com/@amogus-grti"
-target="_blank" rel="noopener">Смотреть весь канал на YouTube</a>
+<a class="btn" href="https://www.youtube.com/@amogus-grti" target="_blank" rel="noopener" data-i18n="watch_channel">Смотреть весь канал на YouTube</a>
 </div>
 </section>
 
-<footer>AMOGUS SERVER · Сделано для сообщества 👾</footer>
+<footer data-i18n="footer">AMOGUS SERVER · Сделано для сообщества 👾</footer>
 
 <script>
 // ПЕРЕКЛЮЧЕНИЕ РАЗДЕЛОВ
@@ -573,13 +585,12 @@ document.querySelectorAll('nav button[data-tab]').forEach(button=>{
 
 // СВЕТЯЩИЙСЯ КУРСОР
 const glow=document.getElementById('cursor-glow');
-
 document.addEventListener('pointermove',event=>{
   glow.style.left=event.clientX+'px';
   glow.style.top=event.clientY+'px';
 });
 
-// СМЕНА И СОХРАНЕНИЕ ТЕМЫ
+// СМЕНА ТЕМЫ
 function setTheme(theme){
   if(!['purple','blue','light'].includes(theme)) theme='purple';
 
@@ -590,21 +601,195 @@ function setTheme(theme){
   }catch(error){}
 
   const names={
-    purple:'фиолетовая',
-    blue:'синяя',
-    light:'светлая'
+    ru:{purple:'фиолетовая',blue:'синяя',light:'светлая'},
+    en:{purple:'purple',blue:'blue',light:'light'}
   };
 
-  document.getElementById('theme-status').textContent=
-    'Сейчас выбрана '+names[theme]+' тема.';
+  document.getElementById('theme-status').textContent =
+    currentLanguage==='ru'
+    ? 'Сейчас выбрана '+names.ru[theme]+' тема.'
+    : 'Current theme: '+names.en[theme]+'.';
 }
 
 let savedTheme='purple';
-
 try{
   savedTheme=localStorage.getItem('amogus-theme')||'purple';
 }catch(error){}
 
+// ПЕРЕВОДЫ
+const translations={
+ru:{
+subtitle:'Твой космический уголок 👾',
+nav_home:'Главная',nav_rules:'Правила в ДС',
+nav_streams:'Стримы',nav_live:'Статус LIVE',
+nav_leaders:'Таблица лидеров',nav_community:'Сообщество',
+nav_settings:'Оформление',nav_updates:'Обновления',
+nav_notifications:'Уведомления',gallery_link:'Галерея',
+welcome:'Добро пожаловать!',
+welcome_text:'Рады видеть тебя на AMOGUS SERVER. Здесь собраны наши площадки, трансляции и правила сообщества.',
+youtube_channel:'YouTube-канал',join_discord:'Войти в Discord',
+rules_title:'Правила в Discord',
+rule1:'Уважайте участников и администрацию.',
+rule2:'Запрещены оскорбления, травля и провокации.',
+rule3:'Не спамьте, не злоупотребляйте упоминаниями и рекламой.',
+rule4:'Не публикуйте запрещённый контент и подозрительные ссылки.',
+rule5:'Используйте каналы по назначению.',
+rule6:'Выполняйте законные требования администрации.',
+rule7:'Незнание правил не освобождает от ответственности.',
+rules_hint:'За нарушения возможны предупреждение, мут, кик или бан — в зависимости от ситуации.',
+youtube_text:'Открывай канал, чтобы смотреть новые ролики и проверять актуальные трансляции.',
+open_channel:'Открыть канал',new_videos:'Новые видео',all_streams:'Все трансляции',
+youtube_hint:'Автоматические уведомления о новых видео и стримах пока не подключены.',
+streams_title:'Прямые эфиры',streams_text:'Переходи на площадку и смотри трансляции.',
+youtube_live:'Открыть YouTube-эфир',open_twitch:'Открыть Twitch',
+live_title:'🔴 Статус трансляций',
+live_text:'Проверяй наши площадки и переходи на прямые эфиры!',
+check_stream:'Проверить эфир',our_youtube:'Наш YouTube-канал',
+our_twitch:'Наш Twitch-канал',open_live:'Открыть эфир',
+live_hint:'Автоматическая проверка LIVE появится после подключения API и сервера. Сейчас кнопки открывают страницы трансляций.',
+leaders_title:'🏆 Зал славы AMOGUS SERVER',
+leaders_text:'Рейтинг зрителей по времени просмотра наших трансляций.',
+place:'Место',participant:'Участник',platform:'Площадка',watch_time:'Время',
+community_title:'Наше сообщество',discord_support:'Discord-поддержка',
+support_admin:'Поддержать / купить админку',
+settings_title:'🎨 Смена оформления',
+settings_text:'Выбери тему, которая тебе больше нравится. Твой выбор сохранится на этом устройстве.',
+purple:'🟣 Фиолетовая',blue:'🔵 Синяя',light:'⚪ Светлая',
+updates_title:'📜 История обновлений',
+update1_title:'Новые функции AMOGUS SERVER',
+update1_text:'Добавлены статус стримов, живой анимированный фон и таблица лидеров.',
+update2_title:'Обновление оформления',
+update2_text:'Добавлены три цветовые темы и сохранение выбранного оформления.',
+update3_title:'Светящийся курсор',
+update3_text:'Добавлен плавный фиолетовый световой эффект за курсором.',
+update4_title:'Уведомления браузера',
+update4_text:'Добавлена возможность запросить разрешение на уведомления.',
+update5_title:'Галерея AMOGUS SERVER',
+update5_text:'Добавлены пять видео и запись стрима с YouTube.',
+notifications_title:'🔔 Уведомления AMOGUS SERVER',
+notifications_text:'Разреши браузеру показывать уведомления от нашего сайта.',
+enable_notifications:'Включить уведомления',
+notifications_hint:'Сейчас можно проверить разрешение и показать тестовое уведомление. Автоматические оповещения о новых видео и начале эфиров YouTube и Twitch пока не подключены. Для них потребуется отдельный сервер.',
+gallery_title:'👾 ГАЛЕРЕЯ AMOGUS SERVER',
+gallery_text:'Лучшие моменты, видео и приключения нашего сообщества!',
+video_label:'ВИДЕО',video_title:'Моменты с канала',
+video_description:'Смотри видео прямо здесь!',
+stream_moment:'🔴 МОМЕНТ СО СТРИМА',
+stream_label:'СТРИМ',
+stream_video_title:'Прямой эфир AMOGUS SERVER',
+stream_video_text:'Запись трансляции с нашего YouTube-канала.',
+watch_channel:'Смотреть весь канал на YouTube',
+footer:'AMOGUS SERVER · Сделано для сообщества 👾',
+support_button:'Discord-поддержка'
+},
+en:{
+subtitle:'Your cosmic corner 👾',
+nav_home:'Home',nav_rules:'Discord Rules',
+nav_streams:'Streams',nav_live:'LIVE Status',
+nav_leaders:'Leaderboard',nav_community:'Community',
+nav_settings:'Themes',nav_updates:'Updates',
+nav_notifications:'Notifications',gallery_link:'Gallery',
+welcome:'Welcome!',
+welcome_text:'Welcome to AMOGUS SERVER. Here you can find our platforms, streams and community rules.',
+youtube_channel:'YouTube Channel',join_discord:'Join Discord',
+rules_title:'Discord Rules',
+rule1:'Respect all members and administrators.',
+rule2:'Insults, bullying and provocation are prohibited.',
+rule3:'No spam, excessive mentions or advertising.',
+rule4:'Do not post prohibited content or suspicious links.',
+rule5:'Use channels for their intended purpose.',
+rule6:'Follow lawful instructions from administrators.',
+rule7:'Not knowing the rules is not an excuse.',
+rules_hint:'Violations may result in a warning, mute, kick or ban depending on the situation.',
+youtube_text:'Visit the channel to watch new videos and check current streams.',
+open_channel:'Open Channel',new_videos:'New Videos',all_streams:'All Streams',
+youtube_hint:'Automatic notifications about new videos and streams are not connected yet.',
+streams_title:'Live Streams',streams_text:'Visit a platform to watch our streams.',
+youtube_live:'Open YouTube Live',open_twitch:'Open Twitch',
+live_title:'🔴 Stream Status',
+live_text:'Check our platforms and visit the live streams!',
+check_stream:'Check Stream',our_youtube:'Our YouTube Channel',
+our_twitch:'Our Twitch Channel',open_live:'Open Stream',
+live_hint:'Automatic LIVE checking will be available after connecting an API and server. The buttons currently open the streaming pages.',
+leaders_title:'🏆 AMOGUS SERVER Hall of Fame',
+leaders_text:'Viewer ranking by time spent watching our streams.',
+place:'Rank',participant:'Participant',platform:'Platform',watch_time:'Time',
+community_title:'Our Community',discord_support:'Discord Support',
+support_admin:'Support / Buy Admin',
+settings_title:'🎨 Change Theme',
+settings_text:'Choose your favourite theme. Your choice will be saved on this device.',
+purple:'🟣 Purple',blue:'🔵 Blue',light:'⚪ Light',
+updates_title:'📜 Update History',
+update1_title:'New AMOGUS SERVER Features',
+update1_text:'Stream status, animated background and leaderboard added.',
+update2_title:'Theme Update',
+update2_text:'Three colour themes and theme saving added.',
+update3_title:'Glowing Cursor',
+update3_text:'A smooth purple glowing cursor effect added.',
+update4_title:'Browser Notifications',
+update4_text:'The option to request browser notification permission added.',
+update5_title:'AMOGUS SERVER Gallery',
+update5_text:'Five videos and a YouTube stream recording added.',
+notifications_title:'🔔 AMOGUS SERVER Notifications',
+notifications_text:'Allow your browser to show notifications from our website.',
+enable_notifications:'Enable Notifications',
+notifications_hint:'You can currently test notification permission and show a sample notification. Automatic alerts for new videos and streams are not connected yet. A separate server is required.',
+gallery_title:'👾 AMOGUS SERVER GALLERY',
+gallery_text:'The best moments, videos and adventures of our community!',
+video_label:'VIDEO',video_title:'Channel Moments',
+video_description:'Watch the video right here!',
+stream_moment:'🔴 STREAM MOMENT',
+stream_label:'STREAM',
+stream_video_title:'AMOGUS SERVER Live Stream',
+stream_video_text:'A recording of a stream from our YouTube channel.',
+watch_channel:'Watch the full YouTube channel',
+footer:'AMOGUS SERVER · Made for the community 👾',
+support_button:'Discord Support'
+}
+};
+
+let currentLanguage='ru';
+
+function changeLanguage(language){
+  currentLanguage=language==='en'?'en':'ru';
+  const dictionary=translations[currentLanguage];
+
+  document.documentElement.lang=currentLanguage;
+
+  document.querySelectorAll('[data-i18n]').forEach(element=>{
+    const key=element.dataset.i18n;
+    if(dictionary[key]!==undefined){
+      element.textContent=dictionary[key];
+    }
+  });
+
+  const support=document.querySelector('.support-button');
+  support.textContent=dictionary.support_button;
+
+  document.getElementById('language-toggle').textContent=
+    currentLanguage==='ru'?'RU / EN':'EN / RU';
+
+  try{
+    localStorage.setItem('amogus-language',currentLanguage);
+  }catch(error){}
+
+  setTheme(document.body.dataset.theme||'purple');
+  updateNotificationStatus();
+  renderLeaderboard();
+}
+
+// По умолчанию русский язык
+// Сохранённый выбор применяется при следующем посещении.
+let savedLanguage='ru';
+try{
+  savedLanguage=localStorage.getItem('amogus-language')||'ru';
+}catch(error){}
+
+document.getElementById('language-toggle').addEventListener('click',()=>{
+  changeLanguage(currentLanguage==='ru'?'en':'ru');
+});
+
+changeLanguage(savedLanguage);
 setTheme(savedTheme);
 
 document.querySelectorAll('[data-theme-choice]').forEach(button=>{
@@ -613,26 +798,40 @@ document.querySelectorAll('[data-theme-choice]').forEach(button=>{
   });
 });
 
-// УВЕДОМЛЕНИЯ БРАУЗЕРА
+// УВЕДОМЛЕНИЯ
 const notificationButton=document.getElementById('notification-button');
 const notificationStatus=document.getElementById('notification-status');
 
 function updateNotificationStatus(){
   if(!('Notification' in window)){
-    notificationStatus.textContent='Этот браузер не поддерживает уведомления.';
+    notificationStatus.textContent=currentLanguage==='ru'
+      ?'Этот браузер не поддерживает уведомления.'
+      :'This browser does not support notifications.';
     notificationButton.disabled=true;
     return;
   }
 
   if(Notification.permission==='granted'){
-    notificationStatus.textContent='Разрешение получено! Браузер разрешает уведомления.';
-    notificationButton.textContent='Показать тестовое уведомление';
+    notificationStatus.textContent=currentLanguage==='ru'
+      ?'Разрешение получено! Браузер разрешает уведомления.'
+      :'Permission granted! Your browser allows notifications.';
+    notificationButton.textContent=currentLanguage==='ru'
+      ?'Показать тестовое уведомление'
+      :'Show Test Notification';
   }else if(Notification.permission==='denied'){
-    notificationStatus.textContent='Уведомления заблокированы. Измени разрешение в настройках браузера.';
-    notificationButton.textContent='Уведомления заблокированы';
+    notificationStatus.textContent=currentLanguage==='ru'
+      ?'Уведомления заблокированы. Измени разрешение в настройках браузера.'
+      :'Notifications are blocked. Change permission in browser settings.';
+    notificationButton.textContent=currentLanguage==='ru'
+      ?'Уведомления заблокированы'
+      :'Notifications Blocked';
   }else{
-    notificationStatus.textContent='Уведомления пока не включены.';
-    notificationButton.textContent='Включить уведомления';
+    notificationStatus.textContent=currentLanguage==='ru'
+      ?'Уведомления пока не включены.'
+      :'Notifications are not enabled yet.';
+    notificationButton.textContent=currentLanguage==='ru'
+      ?'Включить уведомления'
+      :'Enable Notifications';
   }
 }
 
@@ -643,7 +842,9 @@ notificationButton.addEventListener('click',async()=>{
   }
 
   if(!window.isSecureContext){
-    notificationStatus.textContent='Для уведомлений нужен защищённый адрес HTTPS.';
+    notificationStatus.textContent=currentLanguage==='ru'
+      ?'Для уведомлений нужен защищённый адрес HTTPS.'
+      :'A secure HTTPS address is required for notifications.';
     return;
   }
 
@@ -651,7 +852,9 @@ notificationButton.addEventListener('click',async()=>{
     try{
       await Notification.requestPermission();
     }catch(error){
-      notificationStatus.textContent='Не удалось запросить разрешение. Проверь настройки браузера.';
+      notificationStatus.textContent=currentLanguage==='ru'
+        ?'Не удалось запросить разрешение.'
+        :'Could not request permission.';
       return;
     }
   }
@@ -659,11 +862,11 @@ notificationButton.addEventListener('click',async()=>{
   if(Notification.permission==='granted'){
     try{
       new Notification('AMOGUS SERVER 👾',{
-        body:'Уведомления браузера включены! Добро пожаловать!'
+        body:currentLanguage==='ru'
+          ?'Уведомления браузера включены! Добро пожаловать!'
+          :'Browser notifications are enabled! Welcome!'
       });
-    }catch(error){
-      notificationStatus.textContent='Разрешение есть, но браузер не смог показать тестовое уведомление.';
-    }
+    }catch(error){}
   }
 
   updateNotificationStatus();
@@ -674,19 +877,14 @@ updateNotificationStatus();
 // ЖИВОЙ ФОН С ЧАСТИЦАМИ
 const canvas=document.getElementById('particles');
 const ctx=canvas.getContext('2d');
-
 let particles=[];
-let animationId=null;
 
 function resizeParticles(){
   const ratio=Math.min(window.devicePixelRatio||1,2);
-
   canvas.width=window.innerWidth*ratio;
   canvas.height=window.innerHeight*ratio;
-
   canvas.style.width=window.innerWidth+'px';
   canvas.style.height=window.innerHeight+'px';
-
   ctx.setTransform(ratio,0,0,ratio,0,0);
 
   particles=Array.from({length:45},()=>({
@@ -717,7 +915,7 @@ function drawParticles(){
   });
 
   ctx.shadowBlur=0;
-  animationId=requestAnimationFrame(drawParticles);
+  requestAnimationFrame(drawParticles);
 }
 
 resizeParticles();
@@ -728,41 +926,43 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
 }
 
 // ТАБЛИЦА ЛИДЕРОВ
-// Пока список пустой: сюда будут добавляться подтверждённые результаты.
+// Пока пустая: настоящие результаты требуют отдельной системы учёта.
 const leaderboardData=[];
 
 function renderLeaderboard(){
   const tbody=document.getElementById('leaderboard-body');
   const status=document.getElementById('leaderboard-status');
 
+  if(!tbody||!status)return;
+
   tbody.innerHTML='';
 
   if(leaderboardData.length===0){
-    tbody.innerHTML=`
-      <tr>
-        <td colspan="4" class="leader-empty">
-          🏆 Пока никто не попал в рейтинг. Будь первым!
-        </td>
-      </tr>
-    `;
+    const row=document.createElement('tr');
+    const cell=document.createElement('td');
+    cell.colSpan=4;
+    cell.className='leader-empty';
+    cell.textContent=currentLanguage==='ru'
+      ?'🏆 Пока никто не попал в рейтинг. Будь первым!'
+      :'🏆 No one is on the leaderboard yet. Be the first!';
+    row.appendChild(cell);
+    tbody.appendChild(row);
 
-    status.textContent=
-      'Рейтинг ожидает подключения системы учёта просмотров.';
+    status.textContent=currentLanguage==='ru'
+      ?'Рейтинг ожидает подключения системы учёта просмотров.'
+      :'The leaderboard is waiting for a viewing-time tracking system.';
     return;
   }
 
-  const sorted=[...leaderboardData].sort(
-    (a,b)=>b.minutes-a.minutes
-  );
+  const sorted=[...leaderboardData].sort((a,b)=>b.minutes-a.minutes);
 
   sorted.forEach((user,index)=>{
     const row=document.createElement('tr');
-
     const values=[
       ['#'+(index+1),'leader-rank'],
       [user.name,''],
       [user.platform,''],
-      [Math.floor(user.minutes/60)+' ч. '+(user.minutes%60)+' мин.','']
+      [Math.floor(user.minutes/60)+' h '+(user.minutes%60)+' min','']
     ];
 
     values.forEach(([value,className])=>{
@@ -775,7 +975,9 @@ function renderLeaderboard(){
     tbody.appendChild(row);
   });
 
-  status.textContent='Всего участников в рейтинге: '+sorted.length;
+  status.textContent=currentLanguage==='ru'
+    ?'Всего участников в рейтинге: '+sorted.length
+    :'Total participants: '+sorted.length;
 }
 
 renderLeaderboard();
