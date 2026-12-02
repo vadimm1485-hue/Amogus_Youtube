@@ -23,35 +23,27 @@ body{
   margin:0;color:var(--text);
   font:16px/1.55 system-ui,Segoe UI,sans-serif;
   background:
-  radial-gradient(circle at 15% 10%,#30205b 0,transparent 35%),
-  radial-gradient(circle at 90% 80%,#102d50 0,transparent 35%),
-  var(--bg);
+    radial-gradient(circle at 15% 10%,#30205b 0,transparent 35%),
+    radial-gradient(circle at 90% 80%,#102d50 0,transparent 35%),
+    var(--bg);
   min-height:100vh;
   transition:background .3s,color .3s;
 }
 
 /* ТЕМЫ */
 body[data-theme="blue"]{
-  --bg:#061323;
-  --panel:#10243b;
-  --purple:#38a8ff;
-  --cyan:#70e5ff;
-  --text:#effaff;
-  --muted:#a9c8dc;
-  --card:#102d49;
-  --border:#28618b;
+  --bg:#061323;--panel:#10243b;
+  --purple:#38a8ff;--cyan:#70e5ff;
+  --text:#effaff;--muted:#a9c8dc;
+  --card:#102d49;--border:#28618b;
   background:radial-gradient(circle at 15% 10%,#123b65,transparent 38%),
   radial-gradient(circle at 90% 80%,#07516a,transparent 35%),var(--bg);
 }
 body[data-theme="light"]{
-  --bg:#eeeaff;
-  --panel:#ffffff;
-  --purple:#7544d8;
-  --cyan:#168dbb;
-  --text:#211638;
-  --muted:#625879;
-  --card:#f5f0ff;
-  --border:#c5b4ed;
+  --bg:#eeeaff;--panel:#fff;
+  --purple:#7544d8;--cyan:#168dbb;
+  --text:#211638;--muted:#625879;
+  --card:#f5f0ff;--border:#c5b4ed;
   background:radial-gradient(circle at 15% 10%,#ded1ff,transparent 38%),
   radial-gradient(circle at 90% 80%,#c9edff,transparent 35%),var(--bg);
 }
@@ -64,7 +56,12 @@ body[data-theme="light"] .btn{
 body[data-theme="light"] .video-info h3{color:#51328b}
 body[data-theme="light"] .video-card{background:var(--card)}
 
-header{padding:42px 18px 26px;text-align:center}
+header{
+  padding:42px 18px 26px;
+  text-align:center;
+  position:relative;
+  z-index:1;
+}
 .logo{
   width:94px;height:94px;border-radius:26px;
   object-fit:cover;border:2px solid #a78bfa;
@@ -80,6 +77,7 @@ h1{
 nav{
   display:flex;justify-content:center;flex-wrap:wrap;
   gap:10px;padding:0 14px 20px;
+  position:relative;z-index:1;
 }
 button,.btn{
   border:1px solid #6755a5;
@@ -93,7 +91,12 @@ button:hover,.btn:hover{
   border-color:var(--cyan);
   box-shadow:0 8px 24px #4ccfff33;
 }
-main{width:min(920px,92%);margin:0 auto 30px}
+button:disabled{opacity:.5;cursor:not-allowed}
+main{
+  width:min(920px,92%);
+  margin:0 auto 30px;
+  position:relative;z-index:1;
+}
 .panel{
   display:none;background:var(--panel);
   border:1px solid var(--border);border-radius:22px;
@@ -115,13 +118,10 @@ h2{margin-top:0;color:var(--purple)}
 .theme-options{
   display:flex;flex-wrap:wrap;gap:12px;margin:18px 0;
 }
-.theme-btn{
-  min-width:125px;text-align:center;
-}
+.theme-btn{min-width:125px;text-align:center}
 .theme-dot{
   display:inline-block;width:12px;height:12px;
-  border-radius:50%;margin-right:7px;
-  vertical-align:middle;
+  border-radius:50%;margin-right:7px;vertical-align:middle;
 }
 .purple-dot{background:#8b5cf6}
 .blue-dot{background:#38a8ff}
@@ -130,10 +130,8 @@ h2{margin-top:0;color:var(--purple)}
 /* ИСТОРИЯ ОБНОВЛЕНИЙ */
 .update-item{
   border-left:3px solid var(--purple);
-  background:#ffffff09;
-  border-radius:8px;
-  padding:14px 16px;
-  margin:12px 0;
+  background:#ffffff09;border-radius:8px;
+  padding:14px 16px;margin:12px 0;
 }
 .update-date{color:var(--cyan);font-size:.85rem;font-weight:700}
 .update-item h3{margin:5px 0;color:var(--text)}
@@ -144,6 +142,7 @@ h2{margin-top:0;color:var(--purple)}
   width:min(1100px,92%);
   margin:65px auto 70px;
   scroll-margin-top:20px;
+  position:relative;z-index:1;
 }
 .gallery-heading{text-align:center;margin-bottom:28px}
 .gallery-heading h2{
@@ -157,12 +156,9 @@ h2{margin-top:0;color:var(--purple)}
   gap:22px;
 }
 .video-card{
-  overflow:hidden;
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:18px;
-  box-shadow:0 12px 35px #0005;
-  transition:.25s;
+  overflow:hidden;background:var(--card);
+  border:1px solid var(--border);border-radius:18px;
+  box-shadow:0 12px 35px #0005;transition:.25s;
 }
 .video-card:hover{
   transform:translateY(-6px);
@@ -188,23 +184,66 @@ h2{margin-top:0;color:var(--purple)}
 }
 .stream-card{max-width:750px;margin:auto}
 .gallery-button{text-align:center;margin-top:30px}
-footer{text-align:center;color:var(--muted);padding:20px}
+footer{
+  text-align:center;color:var(--muted);
+  padding:20px;position:relative;z-index:1;
+}
 
 /* СВЕТЯЩИЙСЯ КУРСОР */
 #cursor-glow{
-  position:fixed;
-  width:35px;height:35px;
-  border-radius:50%;
-  pointer-events:none;
+  position:fixed;width:35px;height:35px;
+  border-radius:50%;pointer-events:none;
   z-index:9999;
   background:radial-gradient(circle,#a78bfa99 0%,#8b5cf655 35%,transparent 72%);
   transform:translate(-50%,-50%);
-  left:-100px;top:-100px;
-  filter:blur(3px);
+  left:-100px;top:-100px;filter:blur(3px);
 }
 @media(hover:none),(pointer:coarse){
   #cursor-glow{display:none}
 }
+
+/* ЖИВОЙ ФОН */
+#particles{
+  position:fixed;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;
+}
+
+/* СТАТУС СТРИМОВ */
+.live-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;margin-top:20px;
+}
+.live-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:17px;padding:20px;text-align:center;
+}
+.live-card h3{margin:5px 0 12px}
+.live-indicator{
+  display:inline-block;padding:5px 12px;
+  border-radius:20px;background:#77777733;
+  color:var(--muted);font-weight:800;font-size:.8rem;
+}
+.live-card .btn{margin-top:12px}
+
+/* ТАБЛИЦА ЛИДЕРОВ */
+.leaderboard-wrap{overflow-x:auto;margin-top:20px}
+.leaderboard{width:100%;border-collapse:collapse;text-align:left}
+.leaderboard th,.leaderboard td{
+  padding:13px 10px;border-bottom:1px solid var(--border);
+}
+.leaderboard th{color:var(--cyan)}
+.leader-rank{font-weight:800;color:var(--purple)}
+.leader-empty{text-align:center;padding:22px;color:var(--muted)}
+
+@media(max-width:600px){
+  .panel{padding:18px}
+  nav{gap:7px}
+  button,.btn{padding:10px 12px;font-size:.9rem}
+  .leaderboard th,.leaderboard td{padding:10px 7px;font-size:.85rem}
+}
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{
     animation-duration:.01ms!important;
@@ -222,6 +261,7 @@ footer{text-align:center;color:var(--muted);padding:20px}
 
 <body>
 <div id="cursor-glow"></div>
+<canvas id="particles"></canvas>
 
 <header>
 <img class="logo" src="amogus_icon.png" alt="AMOGUS SERVER"
@@ -235,6 +275,8 @@ onerror="this.style.display='none'">
 <button data-tab="rules">Правила в ДС</button>
 <button data-tab="youtube">YouTube</button>
 <button data-tab="streams">Стримы</button>
+<button data-tab="stream-status">Статус LIVE</button>
+<button data-tab="leaderboard">Таблица лидеров</button>
 <button data-tab="community">Сообщество</button>
 <button data-tab="settings">Оформление</button>
 <button data-tab="updates">Обновления</button>
@@ -279,11 +321,64 @@ onerror="this.style.display='none'">
 
 <section id="streams" class="panel">
 <h2>Прямые эфиры</h2>
-<p>Переходи на площадку и смотри, когда начнётся эфир.</p>
+<p>Переходи на площадку и смотри трансляции.</p>
 <div class="links">
 <a class="btn" href="https://www.youtube.com/@amogus-grti/live" target="_blank" rel="noopener">Открыть YouTube-эфир</a>
 <a class="btn" href="https://www.twitch.tv/amogus_123455" target="_blank" rel="noopener">Открыть Twitch</a>
 </div>
+</section>
+
+<!-- СТАТУС СТРИМОВ -->
+<section id="stream-status" class="panel">
+<h2>🔴 Статус трансляций</h2>
+<p>Проверяй наши площадки и переходи на прямые эфиры!</p>
+
+<div class="live-grid">
+  <div class="live-card">
+    <h3>▶ YouTube</h3>
+    <span class="live-indicator">Проверить эфир</span>
+    <p class="hint">Наш YouTube-канал</p>
+    <a class="btn" href="https://www.youtube.com/@amogus-grti/live"
+       target="_blank" rel="noopener">Открыть эфир</a>
+  </div>
+
+  <div class="live-card">
+    <h3>🟣 Twitch</h3>
+    <span class="live-indicator">Проверить эфир</span>
+    <p class="hint">Наш Twitch-канал</p>
+    <a class="btn" href="https://www.twitch.tv/amogus_123455"
+       target="_blank" rel="noopener">Открыть Twitch</a>
+  </div>
+</div>
+
+<p class="hint">
+Автоматическая проверка LIVE появится после подключения API и сервера.
+Сейчас кнопки открывают страницы трансляций.
+</p>
+</section>
+
+<!-- ТАБЛИЦА ЛИДЕРОВ -->
+<section id="leaderboard" class="panel">
+<h2>🏆 Зал славы AMOGUS SERVER</h2>
+<p>Рейтинг зрителей по времени просмотра наших трансляций.</p>
+
+<div class="leaderboard-wrap">
+<table class="leaderboard">
+<thead>
+<tr>
+<th>Место</th>
+<th>Участник</th>
+<th>Площадка</th>
+<th>Время</th>
+</tr>
+</thead>
+<tbody id="leaderboard-body"></tbody>
+</table>
+</div>
+
+<p class="hint" id="leaderboard-status">
+Пока нет подтверждённых данных о времени просмотра.
+</p>
 </section>
 
 <section id="community" class="panel">
@@ -295,7 +390,6 @@ onerror="this.style.display='none'">
 </div>
 </section>
 
-<!-- СМЕНА ОФОРМЛЕНИЯ -->
 <section id="settings" class="panel">
 <h2>🎨 Смена оформления</h2>
 <p>Выбери тему, которая тебе больше нравится. Твой выбор сохранится на этом устройстве.</p>
@@ -314,9 +408,14 @@ onerror="this.style.display='none'">
 <p class="hint" id="theme-status">Сейчас выбрана фиолетовая тема.</p>
 </section>
 
-<!-- ИСТОРИЯ ОБНОВЛЕНИЙ -->
 <section id="updates" class="panel">
 <h2>📜 История обновлений</h2>
+
+<div class="update-item">
+<div class="update-date">02.12.2026</div>
+<h3>Новые функции AMOGUS SERVER</h3>
+<p>Добавлены статус стримов, живой анимированный фон и таблица лидеров.</p>
+</div>
 
 <div class="update-item">
 <div class="update-date">02.12.2026</div>
@@ -343,15 +442,12 @@ onerror="this.style.display='none'">
 </div>
 </section>
 
-<!-- УВЕДОМЛЕНИЯ -->
 <section id="notifications" class="panel">
 <h2>🔔 Уведомления AMOGUS SERVER</h2>
 <p>Разреши браузеру показывать уведомления от нашего сайта.</p>
 
 <button id="notification-button">Включить уведомления</button>
-<p class="hint" id="notification-status">
-Уведомления пока не включены.
-</p>
+<p class="hint" id="notification-status">Уведомления пока не включены.</p>
 
 <p class="hint">
 Сейчас можно проверить разрешение и показать тестовое уведомление.
@@ -464,7 +560,10 @@ document.querySelectorAll('nav button[data-tab]').forEach(button=>{
     document.querySelectorAll('.panel').forEach(panel=>{
       panel.classList.remove('active');
     });
-    document.getElementById(button.dataset.tab).classList.add('active');
+
+    const target=document.getElementById(button.dataset.tab);
+    if(target) target.classList.add('active');
+
     window.scrollTo({
       top:document.querySelector('main').offsetTop,
       behavior:'smooth'
@@ -474,6 +573,7 @@ document.querySelectorAll('nav button[data-tab]').forEach(button=>{
 
 // СВЕТЯЩИЙСЯ КУРСОР
 const glow=document.getElementById('cursor-glow');
+
 document.addEventListener('pointermove',event=>{
   glow.style.left=event.clientX+'px';
   glow.style.top=event.clientY+'px';
@@ -500,6 +600,7 @@ function setTheme(theme){
 }
 
 let savedTheme='purple';
+
 try{
   savedTheme=localStorage.getItem('amogus-theme')||'purple';
 }catch(error){}
@@ -518,23 +619,19 @@ const notificationStatus=document.getElementById('notification-status');
 
 function updateNotificationStatus(){
   if(!('Notification' in window)){
-    notificationStatus.textContent=
-      'Этот браузер не поддерживает уведомления.';
+    notificationStatus.textContent='Этот браузер не поддерживает уведомления.';
     notificationButton.disabled=true;
     return;
   }
 
   if(Notification.permission==='granted'){
-    notificationStatus.textContent=
-      'Разрешение получено! Браузер разрешает уведомления.';
+    notificationStatus.textContent='Разрешение получено! Браузер разрешает уведомления.';
     notificationButton.textContent='Показать тестовое уведомление';
   }else if(Notification.permission==='denied'){
-    notificationStatus.textContent=
-      'Уведомления заблокированы. Измени разрешение в настройках браузера.';
+    notificationStatus.textContent='Уведомления заблокированы. Измени разрешение в настройках браузера.';
     notificationButton.textContent='Уведомления заблокированы';
   }else{
-    notificationStatus.textContent=
-      'Уведомления пока не включены.';
+    notificationStatus.textContent='Уведомления пока не включены.';
     notificationButton.textContent='Включить уведомления';
   }
 }
@@ -546,8 +643,7 @@ notificationButton.addEventListener('click',async()=>{
   }
 
   if(!window.isSecureContext){
-    notificationStatus.textContent=
-      'Для уведомлений нужен защищённый адрес HTTPS.';
+    notificationStatus.textContent='Для уведомлений нужен защищённый адрес HTTPS.';
     return;
   }
 
@@ -555,8 +651,7 @@ notificationButton.addEventListener('click',async()=>{
     try{
       await Notification.requestPermission();
     }catch(error){
-      notificationStatus.textContent=
-        'Не удалось запросить разрешение. Проверь настройки браузера.';
+      notificationStatus.textContent='Не удалось запросить разрешение. Проверь настройки браузера.';
       return;
     }
   }
@@ -567,8 +662,7 @@ notificationButton.addEventListener('click',async()=>{
         body:'Уведомления браузера включены! Добро пожаловать!'
       });
     }catch(error){
-      notificationStatus.textContent=
-        'Разрешение есть, но браузер не смог показать тестовое уведомление.';
+      notificationStatus.textContent='Разрешение есть, но браузер не смог показать тестовое уведомление.';
     }
   }
 
@@ -576,6 +670,115 @@ notificationButton.addEventListener('click',async()=>{
 });
 
 updateNotificationStatus();
+
+// ЖИВОЙ ФОН С ЧАСТИЦАМИ
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+
+let particles=[];
+let animationId=null;
+
+function resizeParticles(){
+  const ratio=Math.min(window.devicePixelRatio||1,2);
+
+  canvas.width=window.innerWidth*ratio;
+  canvas.height=window.innerHeight*ratio;
+
+  canvas.style.width=window.innerWidth+'px';
+  canvas.style.height=window.innerHeight+'px';
+
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+
+  particles=Array.from({length:45},()=>({
+    x:Math.random()*window.innerWidth,
+    y:Math.random()*window.innerHeight,
+    size:Math.random()*2.5+1,
+    speed:Math.random()*0.5+0.2
+  }));
+}
+
+function drawParticles(){
+  ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+
+  particles.forEach(p=>{
+    p.y-=p.speed;
+
+    if(p.y<-10){
+      p.y=window.innerHeight+10;
+      p.x=Math.random()*window.innerWidth;
+    }
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+    ctx.fillStyle='#a78bfa';
+    ctx.shadowBlur=12;
+    ctx.shadowColor='#8b5cf6';
+    ctx.fill();
+  });
+
+  ctx.shadowBlur=0;
+  animationId=requestAnimationFrame(drawParticles);
+}
+
+resizeParticles();
+window.addEventListener('resize',resizeParticles);
+
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  drawParticles();
+}
+
+// ТАБЛИЦА ЛИДЕРОВ
+// Пока список пустой: сюда будут добавляться подтверждённые результаты.
+const leaderboardData=[];
+
+function renderLeaderboard(){
+  const tbody=document.getElementById('leaderboard-body');
+  const status=document.getElementById('leaderboard-status');
+
+  tbody.innerHTML='';
+
+  if(leaderboardData.length===0){
+    tbody.innerHTML=`
+      <tr>
+        <td colspan="4" class="leader-empty">
+          🏆 Пока никто не попал в рейтинг. Будь первым!
+        </td>
+      </tr>
+    `;
+
+    status.textContent=
+      'Рейтинг ожидает подключения системы учёта просмотров.';
+    return;
+  }
+
+  const sorted=[...leaderboardData].sort(
+    (a,b)=>b.minutes-a.minutes
+  );
+
+  sorted.forEach((user,index)=>{
+    const row=document.createElement('tr');
+
+    const values=[
+      ['#'+(index+1),'leader-rank'],
+      [user.name,''],
+      [user.platform,''],
+      [Math.floor(user.minutes/60)+' ч. '+(user.minutes%60)+' мин.','']
+    ];
+
+    values.forEach(([value,className])=>{
+      const cell=document.createElement('td');
+      cell.textContent=value;
+      cell.className=className;
+      row.appendChild(cell);
+    });
+
+    tbody.appendChild(row);
+  });
+
+  status.textContent='Всего участников в рейтинге: '+sorted.length;
+}
+
+renderLeaderboard();
 </script>
 
 </body>
