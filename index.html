@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AMOGUS SERVER</title>
+
 <style>
 :root{
   --bg:#090817;
@@ -13,6 +14,8 @@
   --cyan:#54d9ff;
   --text:#f4f1ff;
   --muted:#b9b3d2;
+  --card:#211a40;
+  --border:#51427e;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -24,7 +27,43 @@ body{
   radial-gradient(circle at 90% 80%,#102d50 0,transparent 35%),
   var(--bg);
   min-height:100vh;
+  transition:background .3s,color .3s;
 }
+
+/* ТЕМЫ */
+body[data-theme="blue"]{
+  --bg:#061323;
+  --panel:#10243b;
+  --purple:#38a8ff;
+  --cyan:#70e5ff;
+  --text:#effaff;
+  --muted:#a9c8dc;
+  --card:#102d49;
+  --border:#28618b;
+  background:radial-gradient(circle at 15% 10%,#123b65,transparent 38%),
+  radial-gradient(circle at 90% 80%,#07516a,transparent 35%),var(--bg);
+}
+body[data-theme="light"]{
+  --bg:#eeeaff;
+  --panel:#ffffff;
+  --purple:#7544d8;
+  --cyan:#168dbb;
+  --text:#211638;
+  --muted:#625879;
+  --card:#f5f0ff;
+  --border:#c5b4ed;
+  background:radial-gradient(circle at 15% 10%,#ded1ff,transparent 38%),
+  radial-gradient(circle at 90% 80%,#c9edff,transparent 35%),var(--bg);
+}
+body[data-theme="light"] .panel{background:#ffffffed}
+body[data-theme="light"] button,
+body[data-theme="light"] .btn{
+  background:linear-gradient(135deg,#7544d8,#247fae);
+  color:white;
+}
+body[data-theme="light"] .video-info h3{color:#51328b}
+body[data-theme="light"] .video-card{background:var(--card)}
+
 header{padding:42px 18px 26px;text-align:center}
 .logo{
   width:94px;height:94px;border-radius:26px;
@@ -35,7 +74,7 @@ header{padding:42px 18px 26px;text-align:center}
 h1{
   font-size:clamp(2rem,7vw,3.8rem);
   letter-spacing:.08em;margin:12px 0 4px;
-  text-shadow:0 0 22px #8b5cf6;
+  text-shadow:0 0 22px var(--purple);
 }
 .sub{color:var(--muted)}
 nav{
@@ -56,14 +95,14 @@ button:hover,.btn:hover{
 }
 main{width:min(920px,92%);margin:0 auto 30px}
 .panel{
-  display:none;background:#17142eef;
-  border:1px solid #4d4279;border-radius:22px;
+  display:none;background:var(--panel);
+  border:1px solid var(--border);border-radius:22px;
   padding:24px;margin:12px 0;
   box-shadow:0 15px 50px #0006;
   animation:appear .35s ease;
 }
 .panel.active{display:block}
-h2{margin-top:0;color:#c4b5fd}
+h2{margin-top:0;color:var(--purple)}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .rule{
   padding:12px 14px;margin:9px 0;
@@ -71,6 +110,34 @@ h2{margin-top:0;color:#c4b5fd}
   border-radius:8px;
 }
 .hint{color:var(--muted);font-size:.92rem}
+
+/* НАСТРОЙКИ ТЕМЫ */
+.theme-options{
+  display:flex;flex-wrap:wrap;gap:12px;margin:18px 0;
+}
+.theme-btn{
+  min-width:125px;text-align:center;
+}
+.theme-dot{
+  display:inline-block;width:12px;height:12px;
+  border-radius:50%;margin-right:7px;
+  vertical-align:middle;
+}
+.purple-dot{background:#8b5cf6}
+.blue-dot{background:#38a8ff}
+.light-dot{background:#eeeaff;border:1px solid #aaa}
+
+/* ИСТОРИЯ ОБНОВЛЕНИЙ */
+.update-item{
+  border-left:3px solid var(--purple);
+  background:#ffffff09;
+  border-radius:8px;
+  padding:14px 16px;
+  margin:12px 0;
+}
+.update-date{color:var(--cyan);font-size:.85rem;font-weight:700}
+.update-item h3{margin:5px 0;color:var(--text)}
+.update-item p{margin:0;color:var(--muted)}
 
 /* ГАЛЕРЕЯ */
 .gallery{
@@ -91,8 +158,8 @@ h2{margin-top:0;color:#c4b5fd}
 }
 .video-card{
   overflow:hidden;
-  background:linear-gradient(145deg,#211a40,#111b31);
-  border:1px solid #51427e;
+  background:var(--card);
+  border:1px solid var(--border);
   border-radius:18px;
   box-shadow:0 12px 35px #0005;
   transition:.25s;
@@ -112,21 +179,39 @@ h2{margin-top:0;color:#c4b5fd}
 .video-label{
   display:inline-block;margin-bottom:8px;
   padding:4px 9px;border-radius:20px;
-  background:#8b5cf633;color:#c4b5fd;
+  background:#8b5cf633;color:var(--purple);
   font-size:.78rem;font-weight:700;
 }
 .stream-title{
   margin:48px 0 20px;text-align:center;
-  color:#c4b5fd;font-size:1.7rem;
+  color:var(--purple);font-size:1.7rem;
 }
-.stream-card{
-  max-width:750px;margin:auto;
-}
-.gallery-button{
-  text-align:center;margin-top:30px;
-}
-footer{text-align:center;color:#8f88aa;padding:20px}
+.stream-card{max-width:750px;margin:auto}
+.gallery-button{text-align:center;margin-top:30px}
+footer{text-align:center;color:var(--muted);padding:20px}
 
+/* СВЕТЯЩИЙСЯ КУРСОР */
+#cursor-glow{
+  position:fixed;
+  width:35px;height:35px;
+  border-radius:50%;
+  pointer-events:none;
+  z-index:9999;
+  background:radial-gradient(circle,#a78bfa99 0%,#8b5cf655 35%,transparent 72%);
+  transform:translate(-50%,-50%);
+  left:-100px;top:-100px;
+  filter:blur(3px);
+}
+@media(hover:none),(pointer:coarse){
+  #cursor-glow{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
 @keyframes float{50%{transform:translateY(-7px)}}
 @keyframes appear{
   from{opacity:0;transform:translateY(8px)}
@@ -134,7 +219,9 @@ footer{text-align:center;color:#8f88aa;padding:20px}
 }
 </style>
 </head>
+
 <body>
+<div id="cursor-glow"></div>
 
 <header>
 <img class="logo" src="amogus_icon.png" alt="AMOGUS SERVER"
@@ -149,6 +236,9 @@ onerror="this.style.display='none'">
 <button data-tab="youtube">YouTube</button>
 <button data-tab="streams">Стримы</button>
 <button data-tab="community">Сообщество</button>
+<button data-tab="settings">Оформление</button>
+<button data-tab="updates">Обновления</button>
+<button data-tab="notifications">Уведомления</button>
 <a class="btn" href="#gallery">Галерея</a>
 </nav>
 
@@ -184,7 +274,7 @@ onerror="this.style.display='none'">
 <a class="btn" href="https://www.youtube.com/@amogus-grti/videos" target="_blank" rel="noopener">Новые видео</a>
 <a class="btn" href="https://www.youtube.com/@amogus-grti/streams" target="_blank" rel="noopener">Все трансляции</a>
 </div>
-<p class="hint">Автоматические уведомления о новых видео и стримах пока не подключены. Чтобы получать их, включи уведомления на YouTube.</p>
+<p class="hint">Автоматические уведомления о новых видео и стримах пока не подключены.</p>
 </section>
 
 <section id="streams" class="panel">
@@ -205,9 +295,74 @@ onerror="this.style.display='none'">
 </div>
 </section>
 
+<!-- СМЕНА ОФОРМЛЕНИЯ -->
+<section id="settings" class="panel">
+<h2>🎨 Смена оформления</h2>
+<p>Выбери тему, которая тебе больше нравится. Твой выбор сохранится на этом устройстве.</p>
+
+<div class="theme-options">
+<button class="theme-btn" data-theme-choice="purple">
+<span class="theme-dot purple-dot"></span>Фиолетовая
+</button>
+<button class="theme-btn" data-theme-choice="blue">
+<span class="theme-dot blue-dot"></span>Синяя
+</button>
+<button class="theme-btn" data-theme-choice="light">
+<span class="theme-dot light-dot"></span>Светлая
+</button>
+</div>
+<p class="hint" id="theme-status">Сейчас выбрана фиолетовая тема.</p>
+</section>
+
+<!-- ИСТОРИЯ ОБНОВЛЕНИЙ -->
+<section id="updates" class="panel">
+<h2>📜 История обновлений</h2>
+
+<div class="update-item">
+<div class="update-date">02.12.2026</div>
+<h3>Обновление оформления</h3>
+<p>Добавлены три цветовые темы и сохранение выбранного оформления.</p>
+</div>
+
+<div class="update-item">
+<div class="update-date">02.12.2026</div>
+<h3>Светящийся курсор</h3>
+<p>Добавлен плавный фиолетовый световой эффект за курсором.</p>
+</div>
+
+<div class="update-item">
+<div class="update-date">02.12.2026</div>
+<h3>Уведомления браузера</h3>
+<p>Добавлена возможность запросить разрешение на уведомления.</p>
+</div>
+
+<div class="update-item">
+<div class="update-date">02.12.2026</div>
+<h3>Галерея AMOGUS SERVER</h3>
+<p>Добавлены пять видео и запись стрима с YouTube.</p>
+</div>
+</section>
+
+<!-- УВЕДОМЛЕНИЯ -->
+<section id="notifications" class="panel">
+<h2>🔔 Уведомления AMOGUS SERVER</h2>
+<p>Разреши браузеру показывать уведомления от нашего сайта.</p>
+
+<button id="notification-button">Включить уведомления</button>
+<p class="hint" id="notification-status">
+Уведомления пока не включены.
+</p>
+
+<p class="hint">
+Сейчас можно проверить разрешение и показать тестовое уведомление.
+Автоматические оповещения о новых видео и начале эфиров YouTube и Twitch
+пока не подключены. Для них потребуется отдельный сервер.
+</p>
+</section>
+
 </main>
 
-<!-- ГАЛЕРЕЯ ВИДЕО -->
+<!-- ГАЛЕРЕЯ -->
 <section class="gallery" id="gallery">
 <div class="gallery-heading">
 <h2>👾 ГАЛЕРЕЯ AMOGUS SERVER</h2>
@@ -219,6 +374,7 @@ onerror="this.style.display='none'">
 <div class="video-card">
 <iframe src="https://www.youtube-nocookie.com/embed/mdSq9gOb-v8?start=178"
 title="Видео AMOGUS SERVER 1" loading="lazy"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
 allowfullscreen></iframe>
 <div class="video-info">
 <span class="video-label">ВИДЕО</span>
@@ -230,6 +386,7 @@ allowfullscreen></iframe>
 <div class="video-card">
 <iframe src="https://www.youtube-nocookie.com/embed/W5GhzD344GA?start=2"
 title="Видео AMOGUS SERVER 2" loading="lazy"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
 allowfullscreen></iframe>
 <div class="video-info">
 <span class="video-label">ВИДЕО</span>
@@ -241,6 +398,7 @@ allowfullscreen></iframe>
 <div class="video-card">
 <iframe src="https://www.youtube-nocookie.com/embed/1bsvZwFdeC8?start=85"
 title="Видео AMOGUS SERVER 3" loading="lazy"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
 allowfullscreen></iframe>
 <div class="video-info">
 <span class="video-label">ВИДЕО</span>
@@ -252,6 +410,7 @@ allowfullscreen></iframe>
 <div class="video-card">
 <iframe src="https://www.youtube-nocookie.com/embed/srPBl_04-qI?start=43"
 title="Видео AMOGUS SERVER 4" loading="lazy"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
 allowfullscreen></iframe>
 <div class="video-info">
 <span class="video-label">ВИДЕО</span>
@@ -263,6 +422,7 @@ allowfullscreen></iframe>
 <div class="video-card">
 <iframe src="https://www.youtube-nocookie.com/embed/_Q4rs6B0Ghk?start=26"
 title="Видео AMOGUS SERVER 5" loading="lazy"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
 allowfullscreen></iframe>
 <div class="video-info">
 <span class="video-label">ВИДЕО</span>
@@ -279,6 +439,7 @@ allowfullscreen></iframe>
 <div class="video-card">
 <iframe src="https://www.youtube-nocookie.com/embed/y3GzBHlI984?start=6"
 title="Стрим AMOGUS SERVER" loading="lazy"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
 allowfullscreen></iframe>
 <div class="video-info">
 <span class="video-label">СТРИМ</span>
@@ -297,13 +458,124 @@ target="_blank" rel="noopener">Смотреть весь канал на YouTube
 <footer>AMOGUS SERVER · Сделано для сообщества 👾</footer>
 
 <script>
-document.querySelectorAll('nav button').forEach(b=>{
-  b.addEventListener('click',()=>{
-    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-    document.getElementById(b.dataset.tab).classList.add('active');
-    window.scrollTo({top:document.querySelector('main').offsetTop,behavior:'smooth'});
+// ПЕРЕКЛЮЧЕНИЕ РАЗДЕЛОВ
+document.querySelectorAll('nav button[data-tab]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    document.querySelectorAll('.panel').forEach(panel=>{
+      panel.classList.remove('active');
+    });
+    document.getElementById(button.dataset.tab).classList.add('active');
+    window.scrollTo({
+      top:document.querySelector('main').offsetTop,
+      behavior:'smooth'
+    });
   });
 });
+
+// СВЕТЯЩИЙСЯ КУРСОР
+const glow=document.getElementById('cursor-glow');
+document.addEventListener('pointermove',event=>{
+  glow.style.left=event.clientX+'px';
+  glow.style.top=event.clientY+'px';
+});
+
+// СМЕНА И СОХРАНЕНИЕ ТЕМЫ
+function setTheme(theme){
+  if(!['purple','blue','light'].includes(theme)) theme='purple';
+
+  document.body.dataset.theme=theme;
+
+  try{
+    localStorage.setItem('amogus-theme',theme);
+  }catch(error){}
+
+  const names={
+    purple:'фиолетовая',
+    blue:'синяя',
+    light:'светлая'
+  };
+
+  document.getElementById('theme-status').textContent=
+    'Сейчас выбрана '+names[theme]+' тема.';
+}
+
+let savedTheme='purple';
+try{
+  savedTheme=localStorage.getItem('amogus-theme')||'purple';
+}catch(error){}
+
+setTheme(savedTheme);
+
+document.querySelectorAll('[data-theme-choice]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    setTheme(button.dataset.themeChoice);
+  });
+});
+
+// УВЕДОМЛЕНИЯ БРАУЗЕРА
+const notificationButton=document.getElementById('notification-button');
+const notificationStatus=document.getElementById('notification-status');
+
+function updateNotificationStatus(){
+  if(!('Notification' in window)){
+    notificationStatus.textContent=
+      'Этот браузер не поддерживает уведомления.';
+    notificationButton.disabled=true;
+    return;
+  }
+
+  if(Notification.permission==='granted'){
+    notificationStatus.textContent=
+      'Разрешение получено! Браузер разрешает уведомления.';
+    notificationButton.textContent='Показать тестовое уведомление';
+  }else if(Notification.permission==='denied'){
+    notificationStatus.textContent=
+      'Уведомления заблокированы. Измени разрешение в настройках браузера.';
+    notificationButton.textContent='Уведомления заблокированы';
+  }else{
+    notificationStatus.textContent=
+      'Уведомления пока не включены.';
+    notificationButton.textContent='Включить уведомления';
+  }
+}
+
+notificationButton.addEventListener('click',async()=>{
+  if(!('Notification' in window)){
+    updateNotificationStatus();
+    return;
+  }
+
+  if(!window.isSecureContext){
+    notificationStatus.textContent=
+      'Для уведомлений нужен защищённый адрес HTTPS.';
+    return;
+  }
+
+  if(Notification.permission==='default'){
+    try{
+      await Notification.requestPermission();
+    }catch(error){
+      notificationStatus.textContent=
+        'Не удалось запросить разрешение. Проверь настройки браузера.';
+      return;
+    }
+  }
+
+  if(Notification.permission==='granted'){
+    try{
+      new Notification('AMOGUS SERVER 👾',{
+        body:'Уведомления браузера включены! Добро пожаловать!'
+      });
+    }catch(error){
+      notificationStatus.textContent=
+        'Разрешение есть, но браузер не смог показать тестовое уведомление.';
+    }
+  }
+
+  updateNotificationStatus();
+});
+
+updateNotificationStatus();
 </script>
 
 </body>
