@@ -1,3 +1,4 @@
+
 importScripts('https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js');
 importScripts('https://www.gstatic.com/firebasejs/13.4.0/firebase-messaging-compat.js');
 
@@ -17,7 +18,7 @@ messaging.onBackgroundMessage((payload) => {
   const title = payload.notification?.title || 'AMOGUS SERVER';
   const options = {
     body: payload.notification?.body || 'Новое уведомление!',
-    icon: '/favicon.ico'
+    icon: './amogus_icon.png'
   };
 
   self.registration.showNotification(title, options);
