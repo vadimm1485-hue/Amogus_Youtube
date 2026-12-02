@@ -1,4 +1,6 @@
-const admin = require("firebase-admin");
+const { initializeApp, cert } = require("firebase-admin/app");
+const { getFirestore } = require("firebase-admin/firestore");
+const { getMessaging } = require("firebase-admin/messaging");
 const { XMLParser } = require("fast-xml-parser");
 
 async function main() {
@@ -6,12 +8,12 @@ async function main() {
     process.env.FIREBASE_SERVICE_ACCOUNT
   );
 
-  admin.initializeApp({
-    credential: require("firebase-admin").credential.cert(serviceAccount)
-  });
+  initializeApp({
+  credential: cert(serviceAccount)
+});
 
-  const db = admin.firestore();
-  const messaging = admin.messaging();
+const db = getFirestore();
+const messaging = getMessaging();
 
   // Получаем ID YouTube-канала
   let channelId = process.env.YOUTUBE_CHANNEL_ID;
