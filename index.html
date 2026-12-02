@@ -597,7 +597,7 @@ footer{
     Проверяем поддержку уведомлений...
   </p>
 
-  <p class="hint" data-i18n="notifications_hint">
+  <p class="hint" data-i18n="notifications_hint:'После подключения браузер сможет получать уведомления. Автоматические оповещения о новых видео и стримах пока не подключены.', notifications_hint:'After connecting, your browser will be able to receive notifications. Automatic alerts for new videos and streams are not connected yet.">
     После разрешения можно показать тестовое уведомление. Автоматические оповещения о новых видео и стримах пока не подключены.
   </p>
 </section>
@@ -963,143 +963,174 @@ function renderLeaderboard(){
   });
 }
 
-// УВЕДОМЛЕНИЯ — ИСПРАВЛЕННАЯ ВЕРСИЯ
-const notificationButton=document.getElementById('notification-button');
-const notificationStatus=document.getElementById('notification-status');
 
-function notificationText(ru,en){
-  return currentLanguage==='ru'?ru:en;
+// УВЕДОМЛЕНИЯ FIREBASE
+const notificationButton = document.getElementById('notification-button');
+const notificationStatus = document.getElementById('notification-status');
+
+function notificationText(ru, en) {
+  return currentLanguage === 'ru' ? ru : en;
 }
 
-function updateNotificationStatus(){
-  notificationButton.disabled=false;
-
-  if(!('Notification' in window)){
-    notificationButton.disabled=true;
-    notificationButton.textContent=notificationText(
-      'Уведомления не поддерживаются',
-      'Notifications not supported'
-    );
-    notificationStatus.textContent=notificationText(
-      'Этот браузер не поддерживает системные уведомления.',
-      'This browser does not support system notifications.'
+function updateNotificationStatus() {
+  if (!('Notification' in window)) {
+    notificationButton.disabled = true;
+    notificationStatus.textContent = notificationText(
+      'Этот браузер не поддерживает уведомления.',
+      'This browser does not support notifications.'
     );
     return;
   }
 
-  if(!window.isSecureContext){
-    notificationStatus.textContent=notificationText(
-      'Для уведомлений нужен HTTPS. Открой сайт через GitHub Pages, а не через локальный файл.',
-      'Notifications require HTTPS. Open the site through GitHub Pages, not as a local file.'
-    );
-    notificationButton.textContent=notificationText(
-      'Нужен HTTPS',
-      'HTTPS required'
-    );
-    return;
-  }
+  notificationButton.disabled = false;
 
-  if(Notification.permission==='granted'){
-    notificationButton.textContent=notificationText(
-      'Показать тестовое уведомление',
-      'Show test notification'
+  if (!window.isSecureContext) {
+    notificationStatus.textContent = notificationText(
+      'Для уведомлений открой сайт через HTTPS на GitHub Pages.',
+      'Open the website through HTTPS on GitHub Pages.'
     );
-    notificationStatus.textContent=notificationText(
-      '✅ Уведомления разрешены! Нажми кнопку, чтобы проверить их.',
-      '✅ Notifications are allowed! Press the button to test them.'
+  } else if (Notification.permission === 'granted') {
+    notificationButton.textContent = notificationText(
+      'Подключить уведомления',
+      'Connect notifications'
     );
-  }else if(Notification.permission==='denied'){
-    notificationButton.textContent=notificationText(
+    notificationStatus.textContent = notificationText(
+      'Разрешение получено. Нажми кнопку для подключения Firebase.',
+      'Permission granted. Press the button to connect Firebase.'
+    );
+  } else if (Notification.permission === 'denied') {
+    notificationButton.textContent = notificationText(
       'Уведомления заблокированы',
       'Notifications blocked'
     );
-    notificationStatus.textContent=notificationText(
-      'Браузер заблокировал уведомления. Нажми на значок настроек сайта рядом с адресом сайта, открой настройки разрешений и включи уведомления.',
-      'Your browser blocked notifications. Open site permissions near the address bar and allow notifications.'
+    notificationStatus.textContent = notificationText(
+      'Разреши уведомления в настройках сайта браузера.',
+      'Allow notifications in your browser site settings.'
     );
-  }else{
-    notificationButton.textContent=notificationText(
+  } else {
+    notificationButton.textContent = notificationText(
       'Включить уведомления',
       'Enable notifications'
     );
-    notificationStatus.textContent=notificationText(
-      'Нажми кнопку и разреши уведомления во всплывающем окне браузера.',
-      'Press the button and allow notifications in your browser popup.'
+    notificationStatus.textContent = notificationText(
+      'Нажми кнопку и разреши уведомления.',
+      'Press the button and allow notifications.'
     );
   }
 }
 
-function showTestNotification(){
-  try{
-    const notification=new Notification('AMOGUS SERVER 👾',{
-      body:notificationText(
-        'Уведомления работают! Добро пожаловать на AMOGUS SERVER!',
-        'Notifications work! Welcome to AMOGUS SERVER!'
-      ),
-      icon:'amogus_icon.png',
-      tag:'amogus-test-notification'
-    });
+notificationButton.addEventListener('click', async () => {
+  if (!('Notification' in window) || !window.isSecureContext) {
+    updateNotificationStatus();
+    return;
+  }
 
-    notification.onclick=()=>{
-      window.focus();
-      notification.close();
-    };
-
-    notificationStatus.textContent=notificationText(
-      '✅ Тестовое уведомление отправлено браузером.',
-      '✅ Test notification sent by the browser.'
+  if (typeof window.enableFirebaseNotifications !== 'function') {
+    notificationStatus.textContent = notificationText(
+      'Firebase ещё загружается. Попробуй немного позже.',
+      'Firebase is still loading. Try again shortly.'
     );
-  }catch(error){
-    notificationStatus.textContent=notificationText(
-      'Не удалось показать уведомление. Проверь настройки браузера.',
-      'Could not show the notification. Check your browser settings.'
-    );
-  }
-}
-
-notificationButton.addEventListener('click',async()=>{
-  if(!('Notification' in window)){
-    updateNotificationStatus();
     return;
   }
 
-  if(!window.isSecureContext){
-    updateNotificationStatus();
-    return;
-  }
+  notificationButton.disabled = true;
 
-  if(Notification.permission==='granted'){
-    showTestNotification();
-    return;
-  }
+  const success = await window.enableFirebaseNotifications();
 
-  if(Notification.permission==='denied'){
-    updateNotificationStatus();
-    return;
-  }
+  notificationButton.disabled = false;
 
-  try{
-    const permission=await Notification.requestPermission();
-
-    if(permission==='granted'){
-      updateNotificationStatus();
-      showTestNotification();
-    }else{
-      updateNotificationStatus();
-    }
-  }catch(error){
-    notificationStatus.textContent=notificationText(
-      'Браузер не смог запросить разрешение. Проверь настройки сайта.',
-      'The browser could not request permission. Check site settings.'
+  if (success) {
+    notificationStatus.textContent = notificationText(
+      '✅ Firebase подключён! Это пока проверка подписки.',
+      '✅ Firebase connected! This is currently a subscription test.'
     );
   }
 });
-
+  
 // СТАРТ
 changeLanguage(savedLanguage);
 setTheme(savedTheme);
 renderLeaderboard();
 updateNotificationStatus();
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+  getMessaging,
+  getToken,
+  onMessage,
+  isSupported
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-messaging.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAGvq3gpF-ZQvhmBrgeNdHhrniZ9T8lZho",
+  authDomain: "amogus-af808.firebaseapp.com",
+  projectId: "amogus-af808",
+  storageBucket: "amogus-af808.firebasestorage.app",
+  messagingSenderId: "286365336109",
+  appId: "1:286365336109:web:20b9828dcbbca01e7daea4",
+  measurementId: "G-HCKW4FGGF9"
+};
+
+const VAPID_KEY =
+  "BFrHcZbU0DlG_x3z6bLXpc3aSCBrMjvOcgbJESNcpvS70jKYxrF6lgud9g_g2Cm5hO3nv62CIWi8j_iC2KYpgHQ";
+
+const app = initializeApp(firebaseConfig);
+
+window.enableFirebaseNotifications = async function () {
+  const status = document.getElementById("notification-status");
+
+  try {
+    if (!("Notification" in window) || !(await isSupported())) {
+      status.textContent = "Браузер не поддерживает Firebase-уведомления.";
+      return false;
+    }
+
+    if (Notification.permission !== "granted") {
+      const permission = await Notification.requestPermission();
+
+      if (permission !== "granted") {
+        status.textContent = "Разрешение на уведомления не получено.";
+        return false;
+      }
+    }
+
+    const registration = await navigator.serviceWorker.register(
+      "./firebase-messaging-sw.js"
+    );
+
+    const messaging = getMessaging(app);
+
+    const token = await getToken(messaging, {
+      vapidKey: VAPID_KEY,
+      serviceWorkerRegistration: registration
+    });
+
+    if (!token) {
+      status.textContent = "Не удалось создать подписку.";
+      return false;
+    }
+
+    window.amogusFcmToken = token;
+
+    onMessage(messaging, (payload) => {
+      const title = payload.notification?.title || "AMOGUS SERVER 👾";
+      const body = payload.notification?.body || "Новое уведомление!";
+
+      new Notification(title, { body });
+    });
+
+    status.textContent = "✅ Ты подписан на уведомления AMOGUS SERVER!";
+    return true;
+
+  } catch (error) {
+    console.error("Firebase error:", error);
+    status.textContent = "Ошибка подключения Firebase. Проверь настройки.";
+    return false;
+  }
+};
 </script>
 
 </body>
