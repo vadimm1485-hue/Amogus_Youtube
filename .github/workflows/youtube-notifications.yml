@@ -2,7 +2,7 @@ name: AMOGUS SERVER YouTube Notifications
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*/18 * * * *"
   workflow_dispatch:
 
 permissions:
