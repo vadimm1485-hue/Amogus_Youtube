@@ -22,7 +22,13 @@ async function main() {
     .get();
 
   const subscribers = subscribersSnapshot.docs;
+const subscribersWithTokens = subscribers.filter(doc => {
+  const token = doc.data().token;
+  return typeof token === "string" && token.length > 0;
+});
 
+console.log("Всего подписчиков:", subscribers.length);
+console.log("Подписчиков с токенами:", subscribersWithTokens.length);
   async function sendPush(title, body, url) {
     const validDocs = subscribers.filter(doc => {
       const token = doc.data().token;
