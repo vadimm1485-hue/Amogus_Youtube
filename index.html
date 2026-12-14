@@ -7,6 +7,9 @@
 <title>AMOGUS SERVER</title>
 
 <style>
+  body.no-background-animation::before {
+  animation: none !important;
+}
 :root{
   --bg:#090817;
   --panel:#17142e;
@@ -905,41 +908,135 @@ function resizeCanvas(){
   }));
 }
 
-function drawParticles(){
-  ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+function drawParticles(timestamp = 0) {
+  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
-  particles.forEach(p=>{
-    p.y-=p.speed;
-    p.x+=p.drift;
-
-    if(p.y<-10){
-      p.y=window.innerHeight+10;
-      p.x=Math.random()*window.innerWidth;
+  particles.forEach(p => {
+    if (particleEffect === 'snow') {
+      p.y += p.speed;
+    } else {
+      p.y -= p.speed;
     }
-    if(p.x<-10)p.x=window.innerWidth+10;
-    if(p.x>window.innerWidth+10)p.x=-10;
+
+    p.x += p.drift;
+
+    if (p.y < -15) {
+      p.y = window.innerHeight + 15;
+      p.x = Math.random() * window.innerWidth;
+    }
+
+    if (p.y > window.innerHeight + 15) {
+      p.y = -15;
+      p.x = Math.random() * window.innerWidth;
+    }
+
+    if (p.x < -15) p.x = window.innerWidth + 15;
+    if (p.x > window.innerWidth + 15) p.x = -15;
 
     ctx.beginPath();
-    ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
-    ctx.globalAlpha=p.alpha;
-    ctx.fillStyle=particleColor;
-    ctx.shadowBlur=15;
-    ctx.shadowColor=particleColor;
-    ctx.fill();
+    ctx.globalAlpha = p.alpha;
+    ctx.fillStyle = particleColor;
+    ctx.strokeStyle = particleColor;
+    ctx.shadowBlur = 12;
+    ctx.shadowColor = particleColor;
+
+    if (particleEffect === 'stars') {
+      const brightness = 0.3 + Math.abs(Math.sin(timestamp / 700 + p.x)) * 0.7;
+      ctx.globalAlpha = brightness;
+      ctx.arc(p.x, p.y, p.size * 1.5, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (particleEffect === 'snow') {
+      ctx.arc(p.x, p.y, p.size * 1.5, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (particleEffect === 'bubbles') {
+      ctx.globalAlpha = 0.5;
+      ctx.arc(p.x, p.y, p.size * 2.5, 0, Math.PI * 2);
+      ctx.stroke();
+    } else {
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
   });
 
-  ctx.globalAlpha=1;
-  ctx.shadowBlur=0;
-  animationFrame=requestAnimationFrame(drawParticles);
+  ctx.globalAlpha = 1;
+  ctx.shadowBlur = 0;
+
+  if (particleEffect !== 'off') {
+    animationFrame = requestAnimationFrame(drawParticles);
+  }
 }
 
 resizeCanvas();
 updateParticleColor();
-window.addEventListener('resize',resizeCanvas);
 
-const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-if(!reducedMotion.matches) drawParticles();
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+window.addEventListener('resize', () => {
+  resizeCanvas();
+
+  if (particleEffect !== 'off' && !reducedMotion.matches) {
+    if (animationFrame === null) {
+      drawParticles();
+    }
+  }
+});
+
+function setParticleEffect(effect) {
+  const validEffects = ['particles', 'stars', 'snow', 'bubbles', 'off'];
+
+  if (!validEffects.includes(effect)) {
+    effect = 'particles';
+  }
+
+  particleEffect = effect;
+document.body.classList.toggle(
+  'no-background-animation',
+  effect === 'off'
+);
+  try {
+    localStorage.setItem('amogus-particle-effect', effect);
+  } catch(e) {}
+
+  document.querySelectorAll('[data-particle-choice]').forEach(button => {
+    button.classList.toggle(
+      'selected',
+      button.dataset.particleChoice === effect
+    );
+  });
+
+  const names = {
+    particles: '✨ Частицы',
+    stars: '⭐ Звёзды',
+    snow: '❄️ Снег',
+    bubbles: '🫧 Пузыри',
+    off: '🚫 Анимация выключена'
+  };
+
+  const status = document.getElementById('particle-status');
+
+  if (status) {
+    status.textContent = 'Выбрано: ' + names[effect];
+  }
+
+  if (animationFrame !== null) {
+    cancelAnimationFrame(animationFrame);
+    animationFrame = null;
+  }
+
+  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+  if (effect !== 'off' && !reducedMotion.matches) {
+    drawParticles();
+  }
+}
+
+document.querySelectorAll('[data-particle-choice]').forEach(button => {
+  button.addEventListener('click', () => {
+    setParticleEffect(button.dataset.particleChoice);
+  });
+});
+
+setParticleEffect(particleEffect);
 // ТАБЛИЦА ЛИДЕРОВ
 const leaderboardData=[];
 
