@@ -22,6 +22,30 @@ async function main() {
     .get();
 
   const subscribers = subscribersSnapshot.docs;
+  if (process.env.GITHUB_EVENT_NAME === "workflow_dispatch") {
+  const testDoc = await db
+    .collection("notification_subscribers")
+    .doc("G551x8ZbKEbBGCE2S5lYhGe21yo2")
+    .get();
+
+  const testToken = testDoc.data()?.token;
+
+  if (!testToken) {
+    throw new Error("Тестовый токен не найден");
+  }
+
+  await messaging.send({
+    token: testToken,
+    notification: {
+      title: "AMOGUS SERVER 👾",
+      body: "Тестовое Push-уведомление через Firebase!"
+    }
+  });
+
+    console.log("Тестовое Push-уведомление отправлено.");
+  return;
+}
+  
 const subscribersWithTokens = subscribers.filter(doc => {
   const token = doc.data().token;
   return typeof token === "string" && token.length > 0;
