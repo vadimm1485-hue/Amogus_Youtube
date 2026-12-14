@@ -907,9 +907,58 @@ function resizeCanvas(){
     alpha:Math.random()*.55+.25
   }));
 }
-
+  
 function drawParticles(timestamp = 0) {
   ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+  // Рисуем пятиконечную звезду
+  function drawStar(x, y, radius) {
+    ctx.beginPath();
+
+    for (let i = 0; i < 10; i++) {
+      const angle = -Math.PI / 2 + i * Math.PI / 5;
+      const r = i % 2 === 0 ? radius : radius * 0.42;
+
+      const px = x + Math.cos(angle) * r;
+      const py = y + Math.sin(angle) * r;
+
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // Рисуем снежинку с шестью лучами
+  function drawSnowflake(x, y, size) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(timestamp / 2500);
+
+    ctx.lineWidth = Math.max(1, size * 0.35);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+
+    for (let i = 0; i < 6; i++) {
+      ctx.save();
+      ctx.rotate(i * Math.PI / 3);
+
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, size * 2.5);
+
+      ctx.moveTo(0, size * 1.4);
+      ctx.lineTo(-size * 0.7, size * 0.8);
+
+      ctx.moveTo(0, size * 1.4);
+      ctx.lineTo(size * 0.7, size * 0.8);
+
+      ctx.restore();
+    }
+
+    ctx.stroke();
+    ctx.restore();
+  }
 
   particles.forEach(p => {
     if (particleEffect === 'snow') {
@@ -941,17 +990,20 @@ function drawParticles(timestamp = 0) {
     ctx.shadowColor = particleColor;
 
     if (particleEffect === 'stars') {
-      const brightness = 0.3 + Math.abs(Math.sin(timestamp / 700 + p.x)) * 0.7;
+      const brightness =
+        0.3 + Math.abs(Math.sin(timestamp / 700 + p.x)) * 0.7;
+
       ctx.globalAlpha = brightness;
-      ctx.arc(p.x, p.y, p.size * 1.5, 0, Math.PI * 2);
-      ctx.fill();
+      drawStar(p.x, p.y, p.size * 2.5);
+
     } else if (particleEffect === 'snow') {
-      ctx.arc(p.x, p.y, p.size * 1.5, 0, Math.PI * 2);
-      ctx.fill();
+      drawSnowflake(p.x, p.y, p.size * 1.5);
+
     } else if (particleEffect === 'bubbles') {
       ctx.globalAlpha = 0.5;
       ctx.arc(p.x, p.y, p.size * 2.5, 0, Math.PI * 2);
       ctx.stroke();
+
     } else {
       ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
       ctx.fill();
@@ -965,6 +1017,7 @@ function drawParticles(timestamp = 0) {
     animationFrame = requestAnimationFrame(drawParticles);
   }
 }
+
 
 resizeCanvas();
 updateParticleColor();
