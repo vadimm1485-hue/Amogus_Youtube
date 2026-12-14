@@ -563,6 +563,17 @@ footer{
     <button class="theme-btn" data-theme-choice="yellow">🟡 Жёлтый</button>
     <button class="theme-btn" data-theme-choice="pink">🩷 Розовый</button>
   </div>
+  <h3>✨ Анимация фона</h3>
+
+<div class="theme-options">
+  <button class="theme-btn" data-particle-choice="particles">✨ Частицы</button>
+  <button class="theme-btn" data-particle-choice="stars">⭐ Звёзды</button>
+  <button class="theme-btn" data-particle-choice="snow">❄️ Снег</button>
+  <button class="theme-btn" data-particle-choice="bubbles">🫧 Пузыри</button>
+  <button class="theme-btn" data-particle-choice="off">🚫 Выключить</button>
+</div>
+
+<p class="hint" id="particle-status">Выбраны частицы.</p>
   <p class="hint" id="theme-status">Выбрана фиолетовая тема.</p>
 </section>
 
@@ -863,6 +874,11 @@ document.getElementById('language-toggle').addEventListener('click',()=>{
 const canvas=document.getElementById('particles');
 const ctx=canvas.getContext('2d');
 let particles=[];
+  let particleEffect = 'particles';
+
+try {
+  particleEffect = localStorage.getItem('amogus-particle-effect') || 'particles';
+} catch(e) {}
 let particleColor='#c4a8ff';
 let animationFrame=null;
 
