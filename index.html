@@ -421,11 +421,15 @@ footer{
   button,.btn{padding:10px 12px;font-size:.9rem}
 }
 
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    animation-duration:.01ms!important;
-    transition-duration:.01ms!important;
-    scroll-behavior:auto!important;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  body::before {
+    animation: none !important;
   }
 }
 </style>
@@ -762,7 +766,7 @@ rule7:'Незнание правил не освобождает от ответ
 rules_hint:'За нарушения возможны предупреждение, мут, кик или бан — в зависимости от ситуации.',
 youtube_text:'Открывай канал, чтобы смотреть новые ролики и проверять актуальные трансляции.',
 open_channel:'Открыть канал',new_videos:'Новые видео',all_streams:'Все трансляции',
-youtube_hint:'Уведомления о новых видео и стримах AMOGUS SERVER работают!',
+youtube_hint:'Включи уведомления, чтобы получать оповещения о новых видео и стримах AMOGUS SERVER.',
 streams_title:'Прямые эфиры',streams_text:'Переходи на площадку и смотри трансляции.',
 live_title:'🔴 Статус трансляций',live_text:'Проверяй наши площадки и переходи на прямые эфиры!',
 check_stream:'Проверить эфир',open_live:'Открыть эфир',
@@ -783,7 +787,7 @@ update3_text:'Исправлена кнопка разрешения и тест
 notifications_title:'🔔 Уведомления AMOGUS SERVER',
 notifications_text:'Разреши браузеру показывать уведомления от нашего сайта.',
 enable_notifications:'Включить уведомления',
-notifications_hint:'После разрешения можно показать тестовое уведомление. Автоматические оповещения о новых видео и стримах пока не подключены.',
+notifications_hint:'Включи уведомления, чтобы получать оповещения о новых видео и стримах AMOGUS SERVER.',
 gallery_title:'👾 ГАЛЕРЕЯ AMOGUS SERVER',
 gallery_text:'Лучшие моменты, видео и приключения нашего сообщества!',
 video_description:'Смотри видео прямо здесь!',
@@ -811,7 +815,7 @@ rule7:'Not knowing the rules is not an excuse.',
 rules_hint:'Violations may result in a warning, mute, kick or ban depending on the situation.',
 youtube_text:'Visit the channel to watch new videos and check current streams.',
 open_channel:'Open Channel',new_videos:'New Videos',all_streams:'All Streams',
-youtube_hint:'Notifications about new AMOGUS SERVER videos and streams are working!',
+youtube_hint:'Enable notifications to receive alerts about new AMOGUS SERVER videos and streams.',
 streams_title:'Live Streams',streams_text:'Visit a platform to watch our streams.',
 live_title:'🔴 Stream Status',live_text:'Check our platforms and visit the live streams!',
 check_stream:'Check Stream',open_live:'Open Stream',
@@ -832,7 +836,7 @@ update3_text:'The permission and test notification button has been fixed.',
 notifications_title:'🔔 AMOGUS SERVER Notifications',
 notifications_text:'Allow your browser to show notifications from our website.',
 enable_notifications:'Enable Notifications',
-notifications_hint:'After permission is granted, you can show a test notification. Automatic alerts for new videos and streams are not connected yet.',
+notifications_hint:'Enable notifications to receive alerts about new AMOGUS SERVER videos and streams.',
 gallery_title:'👾 AMOGUS SERVER GALLERY',
 gallery_text:'The best moments, videos and adventures of our community!',
 video_description:'Watch the video right here!',
@@ -1028,11 +1032,14 @@ window.addEventListener('resize', () => {
   resizeCanvas();
 
   if (particleEffect !== 'off' && !reducedMotion.matches) {
-    if (animationFrame === null) {
-      drawParticles();
+    if (animationFrame !== null) {
+      cancelAnimationFrame(animationFrame);
     }
+
+    animationFrame = requestAnimationFrame(drawParticles);
   }
 });
+
 
 function setParticleEffect(effect) {
   const validEffects = ['particles', 'stars', 'snow', 'bubbles', 'off'];
@@ -1042,10 +1049,12 @@ function setParticleEffect(effect) {
   }
 
   particleEffect = effect;
-document.body.classList.toggle(
-  'no-background-animation',
-  effect === 'off'
-);
+
+  document.body.classList.toggle(
+    'no-background-animation',
+    effect === 'off'
+  );
+
   try {
     localStorage.setItem('amogus-particle-effect', effect);
   } catch(e) {}
@@ -1058,18 +1067,29 @@ document.body.classList.toggle(
   });
 
   const names = {
-    particles: '✨ Частицы',
-    stars: '⭐ Звёзды',
-    snow: '❄️ Снег',
-    bubbles: '🫧 Пузыри',
-    off: '🚫 Анимация выключена'
+    ru: {
+      particles: '✨ Частицы',
+      stars: '⭐ Звёзды',
+      snow: '❄️ Снег',
+      bubbles: '🫧 Пузыри',
+      off: '🚫 Анимация выключена'
+    },
+    en: {
+      particles: '✨ Particles',
+      stars: '⭐ Stars',
+      snow: '❄️ Snow',
+      bubbles: '🫧 Bubbles',
+      off: '🚫 Animation disabled'
+    }
   };
 
-  const status = document.getElementById('particle-status');
+  document.getElementById('particle-status').textContent =
+    (currentLanguage === 'ru' ? 'Выбрано: ' : 'Selected: ') +
+    names[currentLanguage][effect];
 
-  if (status) {
-    status.textContent = 'Выбрано: ' + names[effect];
-  }
+  document.querySelectorAll('[data-particle-choice]').forEach(button => {
+    button.textContent = names[currentLanguage][button.dataset.particleChoice];
+  });
 
   if (animationFrame !== null) {
     cancelAnimationFrame(animationFrame);
@@ -1090,6 +1110,7 @@ document.querySelectorAll('[data-particle-choice]').forEach(button => {
 });
 
 setParticleEffect(particleEffect);
+  
 // ТАБЛИЦА ЛИДЕРОВ
 const leaderboardData=[];
 
