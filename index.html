@@ -748,7 +748,7 @@ rule7:'Незнание правил не освобождает от ответ
 rules_hint:'За нарушения возможны предупреждение, мут, кик или бан — в зависимости от ситуации.',
 youtube_text:'Открывай канал, чтобы смотреть новые ролики и проверять актуальные трансляции.',
 open_channel:'Открыть канал',new_videos:'Новые видео',all_streams:'Все трансляции',
-youtube_hint:'Автоматические уведомления о новых видео и стримах пока не подключены.',
+youtube_hint:'Уведомления о новых видео и стримах AMOGUS SERVER работают!',
 streams_title:'Прямые эфиры',streams_text:'Переходи на площадку и смотри трансляции.',
 live_title:'🔴 Статус трансляций',live_text:'Проверяй наши площадки и переходи на прямые эфиры!',
 check_stream:'Проверить эфир',open_live:'Открыть эфир',
@@ -797,7 +797,7 @@ rule7:'Not knowing the rules is not an excuse.',
 rules_hint:'Violations may result in a warning, mute, kick or ban depending on the situation.',
 youtube_text:'Visit the channel to watch new videos and check current streams.',
 open_channel:'Open Channel',new_videos:'New Videos',all_streams:'All Streams',
-youtube_hint:'Automatic notifications about new videos and streams are not connected yet.',
+youtube_hint:'Notifications about new AMOGUS SERVER videos and streams are working!',
 streams_title:'Live Streams',streams_text:'Visit a platform to watch our streams.',
 live_title:'🔴 Stream Status',live_text:'Check our platforms and visit the live streams!',
 check_stream:'Check Stream',open_live:'Open Stream',
@@ -1211,6 +1211,35 @@ window.enableFirebaseNotifications = async function () {
     return false;
   }
 };
+  
+// АВТОМАТИЧЕСКОЕ ПОДКЛЮЧЕНИЕ ПРИ ПОВТОРНОМ ВХОДЕ
+(async function () {
+  if (!("Notification" in window)) return;
+  if (Notification.permission !== "granted") return;
+
+  try {
+    await auth.authStateReady();
+
+    const success = await window.enableFirebaseNotifications();
+
+    if (success) {
+      const button = document.getElementById("notification-button");
+      const status = document.getElementById("notification-status");
+      const isEnglish = document.documentElement.lang === "en";
+
+      button.textContent = isEnglish
+        ? "Notifications connected"
+        : "Уведомления подключены";
+
+      status.textContent = isEnglish
+        ? "✅ You are subscribed to AMOGUS SERVER notifications!"
+        : "✅ Ты подписан на уведомления AMOGUS SERVER!";
+    }
+  } catch (error) {
+    console.error("Автоподключение Firebase:", error);
+  }
+})();
+
 </script>
 
 
